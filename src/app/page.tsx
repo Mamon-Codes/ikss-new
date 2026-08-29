@@ -1,497 +1,734 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Navbar } from "@/components/common/navbar";
 import { Footer } from "@/components/common/footer";
 import { QuranVerseClient } from "@/components/home/quran-verse-client";
 
-export default function HomePage() {
+// ─── Hero Section ──────────────────────────────────────────────────────────────
+function HeroSection() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
+    <section className="relative isolate overflow-hidden bg-background">
+      {/* Geometric background motif */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23b8860b' stroke-width='1'%3E%3Cpath d='M40 0 L80 20 L80 60 L40 80 L0 60 L0 20 Z'/%3E%3Cpath d='M40 15 L65 27.5 L65 52.5 L40 65 L15 52.5 L15 27.5 Z'/%3E%3Cpath d='M40 30 L55 37.5 L55 52.5 L40 60 L25 52.5 L25 37.5 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundSize: "80px 80px",
+        }}
+      />
+      {/* Radial gradient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[600px]"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in oklch, var(--color-primary) 12%, transparent), transparent)",
+        }}
+      />
 
-      <main className="flex-1">
-        {/* ─── Hero Section ─── */}
-        <section className="relative overflow-hidden bg-primary-muted">
-          {/* Decorative geometric pattern */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231f5f47' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}
-          />
-
-          <div className="container-narrow section-padding relative text-center">
-            <div className="mx-auto max-w-3xl space-y-6">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-medium text-foreground-muted shadow-sm">
-                <span className="inline-block h-2 w-2 rounded-full bg-primary" />
-                Shahjalal University of Science & Technology
-              </div>
-
-              {/* Title */}
-              <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
-                Islamic Knowledge{" "}
-                <span className="text-primary">Seekers</span>{" "}
-                <span className="block sm:inline">of SUST</span>
-              </h1>
-
-              {/* Subtitle */}
-              <p className="mx-auto max-w-xl text-lg leading-relaxed text-foreground-muted">
-                Seeking Knowledge, Living Faith — a dawah-oriented, social, and
-                non-political student community at SUST.
-              </p>
-
-              {/* CTA buttons */}
-              <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
-                <Link
-                  href="/login"
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-foreground-on-primary shadow-sm transition-colors hover:bg-primary-hover"
-                >
-                  Join IKSS
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </Link>
-                <a
-                  href="#about"
-                  className="inline-flex items-center gap-2 rounded-lg border border-border-strong px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-surface-muted"
-                >
-                  Learn More
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom wave */}
-          <div className="absolute bottom-0 left-0 right-0">
-            <svg
-              viewBox="0 0 1440 56"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-full text-background"
-              preserveAspectRatio="none"
+      <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6 sm:pb-32 sm:pt-24 lg:px-8 lg:pb-36 lg:pt-28">
+        <div className="text-center">
+          {/* Arabic tagline badge */}
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-1.5 shadow-sm">
+            <span
+              className="font-arabic text-base text-accent"
+              style={{ direction: "rtl" }}
             >
-              <path
-                d="M0 56h1440V28C1320 4 1200 0 1080 12 960 24 840 48 720 48 600 48 480 24 360 12 240 0 120 4 0 28v28z"
-                fill="currentColor"
-              />
-            </svg>
+              اللَّهُمَّ زِدْنِي عِلْمًا
+            </span>
+            <span className="text-foreground-muted">·</span>
+            <span className="text-xs font-medium text-foreground-muted">
+              O Allah, increase me in knowledge
+            </span>
           </div>
-        </section>
 
-        {/* ─── Daily Quran Verse ─── */}
-        <section className="section-padding bg-background">
-          <div className="container-narrow">
-            <div className="mb-8 text-center">
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                Verse of the Day
-              </p>
-            </div>
-            <QuranVerseClient />
+          {/* Main heading */}
+          <h1 className="font-display mx-auto max-w-4xl text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl xl:text-7xl">
+            A Community That Seeks{" "}
+            <span className="text-accent italic">Knowledge</span>
+            {" "}& Lives{" "}
+            <span className="text-primary italic">Faith</span>
+          </h1>
+
+          {/* Sub-heading */}
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-foreground-muted sm:text-xl">
+            Islamic Knowledge Seekers of SUST — a platform where students at
+            Shahjalal University of Science & Technology grow together through
+            learning, reflection, and service.
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <a
+              href="#about"
+              className="rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-foreground-on-primary shadow-sm transition-all hover:bg-primary-hover hover:shadow-md"
+            >
+              Explore IKSS
+            </a>
+            <Link
+              href="/login"
+              className="rounded-xl border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-foreground shadow-sm transition-all hover:bg-surface-muted hover:shadow-md"
+            >
+              Join Our Community →
+            </Link>
           </div>
-        </section>
 
-        {/* ─── About Section ─── */}
-        <section id="about" className="section-padding bg-surface">
-          <div className="container-narrow">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                About Us
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-foreground sm:text-4xl">
-                Who We Are
-              </h2>
-              <p className="mt-6 text-base leading-relaxed text-foreground-muted">
-                IKSS is a dawah-oriented, social, and non-political platform,
-                registered as a club of SUST. It provides a supportive community
-                where students can seek knowledge, develop themselves, benefit
-                from one another, and move forward through mutual cooperation.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-foreground-muted">
-                IKSS is not just a collection of programs — it is a community, a
-                journey of learning together, and a path of progressing in
-                matters of faith through knowledge, practice, and mutual
-                cooperation.
-              </p>
-            </div>
-
-            {/* Mission & Vision cards */}
-            <div className="mt-12 grid gap-6 sm:grid-cols-2">
-              <div className="rounded-xl border border-border bg-surface-elevated p-8 shadow-sm">
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-muted text-primary">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M12 16v-4" />
-                    <path d="M12 8h.01" />
-                  </svg>
-                </div>
-                <h3 className="font-display text-xl font-semibold text-foreground">
-                  Our Mission
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-foreground-muted">
-                  To seek knowledge, embody it in life, and move forward through
-                  mutual cooperation — by helping students learn, reflect,
-                  apply, support one another, and grow together.
+          {/* Stats row */}
+          <div className="mx-auto mt-16 grid max-w-lg grid-cols-3 gap-6 rounded-2xl border border-border bg-surface p-6 shadow-sm sm:max-w-xl sm:gap-8">
+            {[
+              { value: "20+", label: "Years of Dawah" },
+              { value: "1000+", label: "Alumni Members" },
+              { value: "50+", label: "Annual Programs" },
+            ].map((stat) => (
+              <div key={stat.label} className="text-center">
+                <p className="font-display text-2xl font-bold text-primary sm:text-3xl">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-xs text-foreground-muted sm:text-sm">
+                  {stat.label}
                 </p>
               </div>
-
-              <div className="rounded-xl border border-border bg-surface-elevated p-8 shadow-sm">
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-muted text-accent">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                </div>
-                <h3 className="font-display text-xl font-semibold text-foreground">
-                  Our Vision
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-foreground-muted">
-                  A university community that grows together through knowledge,
-                  practice, intellectual development, self-improvement, mutual
-                  cooperation, and a supportive community — guided by the spirit
-                  of &ldquo;Seeking Knowledge, Living Faith.&rdquo;
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </div>
 
-        {/* ─── Goals Section ─── */}
-        <section className="section-padding bg-background">
-          <div className="container-narrow">
-            <div className="mx-auto mb-12 max-w-2xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                What We Strive For
+      {/* Bottom border separator */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-border" />
+    </section>
+  );
+}
+
+// ─── About / What is IKSS ──────────────────────────────────────────────────
+function AboutSection() {
+  const pillars = [
+    "Knowledge-Driven",
+    "Dawah-Oriented",
+    "Non-Political",
+    "Inclusive",
+    "Community First",
+  ];
+
+  return (
+    <section id="about" className="bg-surface-muted py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+          {/* Left: text */}
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">
+              Who We Are
+            </p>
+            <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+              What is IKSS?
+            </h2>
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-foreground-muted">
+              <p>
+                The{" "}
+                <strong className="text-foreground">
+                  Islamic Knowledge Seekers of SUST
+                </strong>{" "}
+                (IKSS) is a student-run, dawah-oriented organization at
+                Shahjalal University of Science & Technology (SUST), Sylhet,
+                Bangladesh.
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-foreground sm:text-4xl">
-                Our Goals
-              </h2>
+              <p>
+                We believe that true education doesn't stop at textbooks.
+                IKSS provides a space where students can deepen their Islamic
+                knowledge, strengthen their faith, and grow into purposeful
+                individuals — spiritually, academically, and socially.
+              </p>
+              <p>
+                We are <em>strictly non-political</em> — rooted in authentic
+                Islamic scholarship, focused on character-building and service.
+              </p>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                {
-                  icon: (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
-                  ),
-                  title: "Seeking Knowledge",
-                  desc: "Encourage acquisition of beneficial knowledge.",
-                },
-                {
-                  icon: (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-                  ),
-                  title: "Living Faith",
-                  desc: "Encourage embodying knowledge in daily life.",
-                },
-                {
-                  icon: (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 22v-2"/><path d="m17 20.66-1-1.73"/><path d="M11 10.27 7 3.34"/><path d="m20.66 17-1.73-1"/><path d="m3.34 7 1.73 1"/><path d="M14 12h8"/><path d="M2 12h2"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m17 3.34-1 1.73"/><path d="m11 13.73-4 6.93"/></svg>
-                  ),
-                  title: "Self Development",
-                  desc: "Support intellectual, spiritual, and personal growth.",
-                },
-                {
-                  icon: (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                  ),
-                  title: "Mutual Cooperation",
-                  desc: "Foster peer support in learning and growth.",
-                },
-                {
-                  icon: (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                  ),
-                  title: "Community Building",
-                  desc: "Build a space to learn, reflect, and grow together.",
-                },
-                {
-                  icon: (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                  ),
-                  title: "Intellectual Development",
-                  desc: "Enable learning, thinking, and discussion.",
-                },
-              ].map((goal) => (
-                <div
-                  key={goal.title}
-                  className="group rounded-xl border border-border bg-surface p-6 transition-all hover:border-primary/30 hover:shadow-md"
-                  style={{
-                    transitionDuration: "var(--duration-base)",
-                    transitionTimingFunction: "var(--ease-standard)",
-                  }}
+            {/* Pillars / Chips */}
+            <div className="mt-8 flex flex-wrap gap-2">
+              {pillars.map((p) => (
+                <span
+                  key={p}
+                  className="rounded-full border border-border-strong bg-surface px-3 py-1 text-xs font-medium text-foreground-muted"
                 >
-                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary-muted text-primary transition-colors group-hover:bg-primary group-hover:text-foreground-on-primary">
-                    {goal.icon}
-                  </div>
-                  <h3 className="font-display text-lg font-semibold text-foreground">
-                    {goal.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
-                    {goal.desc}
-                  </p>
-                </div>
+                  {p}
+                </span>
               ))}
             </div>
           </div>
-        </section>
 
-        {/* ─── Activities Section ─── */}
-        <section id="activities" className="section-padding bg-surface">
-          <div className="container-narrow">
-            <div className="mx-auto mb-12 max-w-2xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                What We Do
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-foreground sm:text-4xl">
-                Our Activities
-              </h2>
-              <p className="mt-4 text-base text-foreground-muted">
-                From structured courses to open study circles, IKSS offers
-                programs that nurture knowledge and faith.
-              </p>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {/* Knowledge Programs */}
-              <div className="rounded-xl border border-border bg-background p-6">
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-muted text-primary">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 10 3 12 0v-5"/></svg>
-                </div>
-                <h3 className="font-display text-lg font-semibold text-foreground">
-                  Knowledge-Seeking Programs
-                </h3>
-                <ul className="mt-3 space-y-2 text-sm text-foreground-muted">
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
-                    Farz-e-Ain Ilm Course
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
-                    Tajweed Education Course
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
-                    Masail Course
-                  </li>
-                </ul>
+          {/* Right: hadith card */}
+          <div className="relative">
+            <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
+              <div className="mb-6 flex items-center gap-3">
+                <div className="h-px flex-1 bg-border" />
+                <span className="text-accent">✦</span>
+                <div className="h-px flex-1 bg-border" />
               </div>
 
-              {/* Weekly Study Circles */}
-              <div className="rounded-xl border border-border bg-background p-6">
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-muted text-accent">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <blockquote>
+                <p
+                  dir="rtl"
+                  lang="ar"
+                  className="font-arabic text-center text-2xl leading-loose text-foreground"
+                >
+                  طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ
+                </p>
+                <footer className="mt-4 text-center text-sm text-foreground-muted">
+                  &ldquo;Seeking knowledge is an obligation upon every
+                  Muslim.&rdquo;
+                  <cite className="not-italic"> — Ibn Mājah</cite>
+                </footer>
+              </blockquote>
+
+              <div className="mt-6 flex items-center gap-3">
+                <div className="h-px flex-1 bg-border" />
+                <span className="text-accent">✦</span>
+                <div className="h-px flex-1 bg-border" />
+              </div>
+
+              <div className="mt-6 flex justify-center">
+                <Image
+                  src="/branding/logo.png"
+                  alt="IKSS"
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 rounded-full opacity-80"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Vision & Goals ────────────────────────────────────────────────────────
+function VisionGoalsSection() {
+  const goals = [
+    {
+      icon: "📖",
+      title: "Cultivate Knowledge",
+      desc: "Providing structured programs for Islamic learning — from Quran to Fiqh — rooted in authentic scholarship.",
+    },
+    {
+      icon: "🤝",
+      title: "Build Brotherhood & Sisterhood",
+      desc: "Creating a genuine community where Muslim students support, inspire, and grow alongside each other.",
+    },
+    {
+      icon: "💡",
+      title: "Spread Dawah",
+      desc: "Sharing the message of Islam through wisdom, good character, and meaningful engagement on campus.",
+    },
+    {
+      icon: "🌿",
+      title: "Develop Character",
+      desc: "Nurturing spiritual and moral development so graduates leave as upright, purposeful contributors to society.",
+    },
+  ];
+
+  return (
+    <section className="bg-background py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">
+            Our Direction
+          </p>
+          <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+            Vision & Goals
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-foreground-muted">
+            Everything IKSS does flows from one core vision: a campus community
+            deeply connected to its faith and actively contributing to the world.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {goals.map((goal) => (
+            <div
+              key={goal.title}
+              className="rounded-2xl border border-border bg-surface p-6 shadow-sm transition-shadow hover:shadow-md"
+            >
+              <div className="mb-4 text-3xl">{goal.icon}</div>
+              <h3 className="font-display mb-2 text-base font-semibold text-foreground">
+                {goal.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-foreground-muted">
+                {goal.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── What We Do ────────────────────────────────────────────────────────────
+function WhatWeDoSection() {
+  const programs = [
+    {
+      icon: "🕌",
+      category: "Weekly",
+      title: "Dars & Halaqa",
+      desc: "Regular study circles where members gather to study Quran, Hadith, Fiqh, and Seerah with structured discussion and reflection.",
+    },
+    {
+      icon: "📚",
+      category: "Monthly",
+      title: "Mega Halaqa",
+      desc: "A larger monthly gathering with invited scholars and extensive thematic discussions, drawing students from across campus.",
+    },
+    {
+      icon: "📿",
+      category: "Ongoing",
+      title: "Quran Program",
+      desc: "Dedicated sessions for Quran recitation, Tajweed correction, and memorization support — open to all levels.",
+    },
+    {
+      icon: "🌙",
+      category: "Seasonal",
+      title: "Ramadan Programs",
+      desc: "Intensive spiritual programs during Ramadan including Iftar Mahfil, Taraweeh arrangements, and daily halaqas.",
+    },
+    {
+      icon: "🎓",
+      category: "Annual",
+      title: "Islamic Conference",
+      desc: "The signature IKSS Central Islamic Conference — a major annual event featuring prominent scholars and student delegates.",
+    },
+    {
+      icon: "🤲",
+      category: "Social",
+      title: "Community Service",
+      desc: "Outreach programs, welfare initiatives, and support drives that embody the spirit of Islamic brotherhood in action.",
+    },
+  ];
+
+  return (
+    <section
+      id="activities"
+      className="bg-surface-muted py-20 sm:py-24 lg:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">
+            Our Programs
+          </p>
+          <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+            What We Do
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-foreground-muted">
+            From intimate weekly circles to major annual conferences, IKSS runs
+            programs that cater to every stage of your Islamic journey.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {programs.map((p) => (
+            <div
+              key={p.title}
+              className="flex gap-4 rounded-2xl border border-border bg-surface p-6 shadow-sm transition-shadow hover:shadow-md"
+            >
+              <div className="flex-shrink-0">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-muted text-xl">
+                  {p.icon}
                 </div>
-                <h3 className="font-display text-lg font-semibold text-foreground">
-                  Weekly Study Circles
+              </div>
+              <div>
+                <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-accent">
+                  {p.category}
+                </p>
+                <h3 className="font-display mb-1.5 text-sm font-semibold text-foreground">
+                  {p.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-foreground-muted">
-                  Regular sessions for learning, thinking, discussion, and
-                  exchange of ideas on various intellectual topics.
+                <p className="text-xs leading-relaxed text-foreground-muted">
+                  {p.desc}
                 </p>
               </div>
-
-              {/* Monthly Halaqah */}
-              <div className="rounded-xl border border-border bg-background p-6">
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-muted text-primary">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-                </div>
-                <h3 className="font-display text-lg font-semibold text-foreground">
-                  Monthly Halaqah
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-foreground-muted">
-                  A monthly gathering for spiritual nourishment, Q&A, and
-                  guidance from knowledgeable speakers.
-                </p>
-              </div>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* ─── Events Section ─── */}
-        <section id="events" className="section-padding bg-background">
-          <div className="container-narrow">
-            <div className="mx-auto mb-12 max-w-2xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                Highlights
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-foreground sm:text-4xl">
-                Major Events
-              </h2>
-            </div>
+// ─── Events Section ────────────────────────────────────────────────────────
+function EventsSection() {
+  const smallEvents = [
+    {
+      icon: "🌙",
+      name: "Monthly Mega Halaqa",
+      status: "Recurring",
+      colorClass: "text-primary",
+      bgClass: "bg-primary-muted",
+    },
+    {
+      icon: "🎉",
+      name: "Eid Reunion & Family Day",
+      status: "Seasonal",
+      colorClass: "text-accent",
+      bgClass: "bg-surface-muted",
+    },
+    {
+      icon: "📖",
+      name: "Quran Recitation Competition",
+      status: "Annual",
+      colorClass: "text-primary",
+      bgClass: "bg-primary-muted",
+    },
+  ];
 
-            <div className="mx-auto max-w-2xl">
-              <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
-                {/* Event accent bar */}
-                <div className="h-1.5 bg-gradient-to-r from-primary to-accent" />
-                <div className="p-8">
-                  <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-primary-muted px-3 py-1 text-xs font-medium text-primary">
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                    2025
-                  </div>
-                  <h3 className="font-display text-2xl font-bold text-foreground">
-                    IKSS Central Islamic Conference
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-foreground-muted">
-                    Organized in 2025, the conference received a strong response
-                    across the SUST campus, featuring renowned speakers and
-                    thought-provoking discussions.
-                  </p>
-
-                  <div className="mt-6">
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-foreground-muted">
-                      Notable Guests
-                    </p>
-                    <div className="flex flex-col gap-2">
-                      {[
-                        "Sheikh Abul Bashar Saiful Islam",
-                        "Professor Mukhtar Ahmad",
-                        "Historian Imran Raihan",
-                      ].map((guest) => (
-                        <div
-                          key={guest}
-                          className="flex items-center gap-3 rounded-lg bg-surface-muted px-4 py-2.5 text-sm text-foreground"
-                        >
-                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-muted text-xs font-semibold text-primary">
-                            {guest
-                              .split(" ")
-                              .map((n) => n[0])
-                              .slice(0, 2)
-                              .join("")}
-                          </div>
-                          {guest}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ─── Community Journey Section ─── */}
-        <section className="section-padding bg-surface">
-          <div className="container-narrow">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                Our Journey
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-foreground sm:text-4xl">
-                More Than a Club
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-foreground-muted">
-                IKSS is more than a program-organizing platform. It represents a
-                community, a shared journey, and growth through knowledge,
-                practice, and mutual cooperation.
-              </p>
-
-              {/* Journey steps */}
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-sm">
-                {["Learn", "Reflect", "Practice", "Support", "Grow"].map(
-                  (step, i) => (
-                    <div key={step} className="flex items-center gap-3">
-                      <span className="inline-flex h-9 items-center rounded-full border border-border bg-surface-elevated px-4 font-medium text-foreground shadow-sm">
-                        {step}
-                      </span>
-                      {i < 4 && (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-accent"
-                        >
-                          <path d="m9 18 6-6-6-6" />
-                        </svg>
-                      )}
-                    </div>
-                  )
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ─── CTA Section ─── */}
-        <section className="section-padding bg-primary">
-          <div className="container-narrow text-center">
-            <h2 className="font-display text-3xl font-bold text-foreground-on-primary sm:text-4xl">
-              Ready to Seek Knowledge?
-            </h2>
-            <p className="mx-auto mt-4 max-w-lg text-base text-foreground-on-primary/80">
-              Join IKSS and be part of a community that learns, reflects,
-              practices, supports, and grows together.
+  return (
+    <section id="events" className="bg-background py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">
+              Mark Your Calendar
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+              Upcoming Events
+            </h2>
+          </div>
+          <Link
+            href="/login"
+            className="self-start text-sm font-medium text-primary underline underline-offset-4 hover:text-primary-hover sm:self-auto"
+          >
+            View all events →
+          </Link>
+        </div>
+
+        {/* Featured event card */}
+        <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-sm">
+          <div className="h-1.5 w-full bg-gradient-to-r from-primary via-accent to-primary" />
+          <div className="grid lg:grid-cols-5">
+            <div className="flex flex-col items-center justify-center bg-primary-muted px-8 py-10 text-center lg:col-span-1">
+              <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+                Annual
+              </p>
+              <p className="font-display mt-2 text-5xl font-bold text-primary">
+                2025
+              </p>
+              <p className="mt-1 text-sm font-medium text-foreground-muted">
+                IKSS Conference
+              </p>
+            </div>
+            <div className="px-8 py-10 lg:col-span-4">
+              <div className="flex flex-wrap items-start gap-3">
+                <span className="rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+                  ✦ Signature Event
+                </span>
+                <span className="rounded-full border border-border bg-surface-muted px-3 py-1 text-xs font-medium text-foreground-muted">
+                  📍 SUST Campus, Sylhet
+                </span>
+              </div>
+              <h3 className="font-display mt-4 text-xl font-bold text-foreground sm:text-2xl">
+                IKSS Central Islamic Conference 2025
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-foreground-muted">
+                The annual flagship event of IKSS — bringing together prominent
+                Islamic scholars, student leaders, and hundreds of attendees for
+                a day of learning, inspiration, and community. Sessions cover
+                contemporary Islamic thought, student responsibility, and the
+                pursuit of knowledge.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href="/login"
+                  className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-foreground-on-primary transition-colors hover:bg-primary-hover"
+                >
+                  Register Interest
+                </Link>
+                <Link
+                  href="/login"
+                  className="rounded-xl border border-border-strong px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface-muted"
+                >
+                  Learn More
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Smaller event chips */}
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          {smallEvents.map((ev) => (
+            <div
+              key={ev.name}
+              className="flex items-center gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm"
+            >
+              <div
+                className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-lg ${ev.bgClass}`}
+              >
+                {ev.icon}
+              </div>
+              <div>
+                <p
+                  className={`text-xs font-semibold uppercase tracking-widest ${ev.colorClass}`}
+                >
+                  {ev.status}
+                </p>
+                <p className="mt-0.5 text-sm font-medium text-foreground">
+                  {ev.name}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Quran Verse Section ───────────────────────────────────────────────────
+function QuranVerseSection() {
+  return (
+    <section className="bg-surface-muted py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">
+            Daily Reflection
+          </p>
+          <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+            Verse of the Day
+          </h2>
+          <p className="mt-4 text-sm text-foreground-muted">
+            Renewed each day — a moment to pause, read, and reflect.
+          </p>
+        </div>
+        <div className="mt-10">
+          <QuranVerseClient />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Member Experiences ────────────────────────────────────────────────────
+function TestimonialsSection() {
+  const testimonials = [
+    {
+      quote:
+        "IKSS gave me something university classes could not — a sense of purpose. The weekly halaqas completely changed how I approach my studies and my deen.",
+      name: "Md. Ariful Islam",
+      dept: "Computer Science & Engineering, 2023",
+      initials: "AI",
+    },
+    {
+      quote:
+        "I joined IKSS in my first semester not knowing anyone. Within months I had brothers who genuinely cared about my growth — academically and spiritually.",
+      name: "Abdullah Al-Mamun",
+      dept: "Civil Engineering, 2022",
+      initials: "AA",
+    },
+    {
+      quote:
+        "The Islamic Conference was unlike anything on campus. Hearing scholars speak live and connecting with hundreds of Muslim students — it was truly transformative.",
+      name: "Rahima Khanam",
+      dept: "Business Administration, 2024",
+      initials: "RK",
+    },
+  ];
+
+  return (
+    <section className="bg-background py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">
+            From Our Members
+          </p>
+          <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+            Member Experiences
+          </h2>
+          <p className="mt-4 text-sm text-foreground-muted">
+            Real stories from students whose time with IKSS shaped who they
+            became.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((t) => (
+            <div
+              key={t.name}
+              className="flex flex-col rounded-2xl border border-border bg-surface p-7 shadow-sm"
+            >
+              <div className="mb-4 font-display text-5xl leading-none text-accent/40">
+                &ldquo;
+              </div>
+              <p className="flex-1 text-sm leading-relaxed text-foreground-muted">
+                {t.quote}
+              </p>
+              <div className="mt-6 flex items-center gap-3">
+                <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-muted text-xs font-bold text-primary">
+                  {t.initials}
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">
+                    {t.name}
+                  </p>
+                  <p className="text-xs text-foreground-muted">{t.dept}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Why Join IKSS ─────────────────────────────────────────────────────────
+function WhyJoinSection() {
+  const reasons = [
+    {
+      icon: "🧠",
+      title: "Structured Islamic Learning",
+      desc: "Follow a curriculum that grows with you — from beginner Seerah to advanced Fiqh discussions and beyond.",
+    },
+    {
+      icon: "💬",
+      title: "Meaningful Conversations",
+      desc: "Engage in thoughtful dialogue about faith, purpose, and how to live Islamically in the modern world.",
+    },
+    {
+      icon: "🫂",
+      title: "A Real Community",
+      desc: "Build lasting bonds with like-minded Muslim students who support you through your university journey and beyond.",
+    },
+    {
+      icon: "🌍",
+      title: "Impact Beyond Campus",
+      desc: "Participate in outreach and service that connects your faith to real change in the community around you.",
+    },
+    {
+      icon: "🎤",
+      title: "World-Class Events",
+      desc: "Attend the annual IKSS Islamic Conference and hear from prominent scholars, thinkers, and community leaders.",
+    },
+    {
+      icon: "✨",
+      title: "Open to All",
+      desc: "IKSS welcomes every Muslim student — regardless of background, level of knowledge, or where you are in your journey.",
+    },
+  ];
+
+  return (
+    <section className="bg-surface-muted py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">
+            Your Decision
+          </p>
+          <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+            Why Join IKSS?
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-foreground-muted">
+            University is a defining chapter. Make it count — with people,
+            programs, and a purpose that outlasts the degree.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {reasons.map((r, i) => (
+            <div
+              key={r.title}
+              className="relative rounded-2xl border border-border bg-surface p-6 shadow-sm transition-shadow hover:shadow-md"
+            >
+              <span className="absolute right-4 top-4 text-xs font-bold text-border">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="mb-4 text-3xl">{r.icon}</div>
+              <h3 className="font-display mb-2 text-sm font-semibold text-foreground">
+                {r.title}
+              </h3>
+              <p className="text-xs leading-relaxed text-foreground-muted">
+                {r.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Join CTA Section ──────────────────────────────────────────────────────
+function JoinCTASection() {
+  return (
+    <section className="bg-background py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl bg-primary px-8 py-16 text-center sm:px-16">
+          {/* Background motif inside CTA */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.06]"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Cpath d='M30 0 L60 15 L60 45 L30 60 L0 45 L0 15 Z'/%3E%3Cpath d='M30 10 L50 20 L50 40 L30 50 L10 40 L10 20 Z'/%3E%3C/g%3E%3C/svg%3E")`,
+              backgroundSize: "60px 60px",
+            }}
+          />
+
+          <div className="relative">
+            {/* Arabic dua */}
+            <p
+              dir="rtl"
+              lang="ar"
+              className="font-arabic mb-4 text-xl text-foreground-on-primary/80"
+            >
+              اللَّهُمَّ زِدْنِي عِلْمًا
+            </p>
+
+            <h2 className="font-display text-3xl font-bold text-foreground-on-primary sm:text-4xl">
+              Ready to Begin Your Journey?
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-foreground-on-primary/80">
+              Whether you are a first-year student or a senior looking to give
+              back, IKSS has a place for you. Join a community that will
+              challenge, support, and inspire you.
+            </p>
+
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-cream-50"
+                className="rounded-xl bg-surface px-6 py-3 text-sm font-semibold text-primary shadow-sm transition-all hover:bg-surface-muted hover:shadow-md"
               >
                 Join IKSS Today
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
               </Link>
               <a
-                href="https://www.facebook.com/IKSSUST"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3 text-sm font-semibold text-foreground-on-primary transition-colors hover:bg-white/10"
+                href="#about"
+                className="rounded-xl border border-foreground-on-primary/30 px-6 py-3 text-sm font-semibold text-foreground-on-primary transition-all hover:bg-foreground-on-primary/10"
               >
-                Follow on Facebook
+                Learn More
               </a>
             </div>
           </div>
-        </section>
-      </main>
+        </div>
+      </div>
+    </section>
+  );
+}
 
+// ─── Main Page ─────────────────────────────────────────────────────────────
+export default function HomePage() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar />
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <VisionGoalsSection />
+        <WhatWeDoSection />
+        <EventsSection />
+        <QuranVerseSection />
+        <TestimonialsSection />
+        <WhyJoinSection />
+        <JoinCTASection />
+      </main>
       <Footer />
     </div>
   );

@@ -54,7 +54,7 @@ export function QuranVerseClient() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-2xl rounded-lg bg-surface-elevated p-8 text-center shadow-sm sm:p-12">
+    <div className="mx-auto max-w-2xl rounded-2xl border border-border bg-surface p-8 text-center shadow-sm sm:p-12">
       {/* Decorative bismillah accent */}
       <div className="mb-6 flex items-center justify-center">
         <div className="h-px flex-1 bg-border" />
