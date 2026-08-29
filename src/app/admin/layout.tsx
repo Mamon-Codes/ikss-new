@@ -34,6 +34,9 @@ export default async function AdminLayout({
             <a href="/admin" className="flex items-center gap-3 rounded-lg px-3 py-2 text-primary transition-all bg-primary/10">
               Dashboard
             </a>
+            <a href="/admin/activities" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary hover:bg-primary/5">
+              Activities
+            </a>
             <a href="/admin/users" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary hover:bg-primary/5">
               Users
             </a>

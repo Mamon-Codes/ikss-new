@@ -3,6 +3,8 @@ import Image from "next/image";
 import { Navbar } from "@/components/common/navbar";
 import { Footer } from "@/components/common/footer";
 import { QuranVerseClient } from "@/components/home/quran-verse-client";
+import { getPublishedActivities } from "@/actions/activities";
+import { BookOpen, Users, Mic, Heart, GraduationCap, Globe, Star, ArrowRight, type LucideIcon } from "lucide-react";
 
 // ─── Hero Section ──────────────────────────────────────────────────────────────
 function HeroSection() {
@@ -133,7 +135,7 @@ function AboutSection() {
                 Bangladesh.
               </p>
               <p>
-                We believe that true education doesn't stop at textbooks.
+                We believe that true education doesn&apos;t stop at textbooks.
                 IKSS provides a space where students can deepen their Islamic
                 knowledge, strengthen their faith, and grow into purposeful
                 individuals — spiritually, academically, and socially.
@@ -713,8 +715,89 @@ function JoinCTASection() {
   );
 }
 
+const iconMap: Record<string, LucideIcon> = {
+  BookOpen,
+  Users,
+  Mic,
+  Heart,
+  GraduationCap,
+  Globe,
+  Star,
+};
+
+// ─── Featured Activities Section ─────────────────────────────────────────────
+async function FeaturedActivitiesSection() {
+  const activities = await getPublishedActivities();
+  const featured = activities.slice(0, 3);
+
+  if (featured.length === 0) return null;
+
+  return (
+    <section className="bg-surface-muted py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">
+              Our Activities
+            </p>
+            <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+              Featured Activities
+            </h2>
+            <p className="mt-2 text-sm text-foreground-muted">
+              Explore our ongoing programs and initiatives
+            </p>
+          </div>
+          <Link
+            href="/activities"
+            className="inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-4 hover:text-primary-hover sm:self-auto"
+          >
+            View all activities
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((activity) => {
+            const IconComponent = activity.icon
+              ? iconMap[activity.icon]
+              : Star;
+
+            return (
+              <Link
+                key={activity.id}
+                href={`/activities/${activity.slug}`}
+                className="group flex flex-col rounded-2xl border border-border bg-surface p-6 shadow-sm transition-all hover:border-primary/30 hover:shadow-lg"
+              >
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary-muted text-primary transition-colors group-hover:bg-primary group-hover:text-foreground-on-primary">
+                  {IconComponent ? (
+                    <IconComponent className="h-6 w-6" />
+                  ) : (
+                    <Star className="h-6 w-6" />
+                  )}
+                </div>
+                <h3 className="font-display mb-2 text-lg font-semibold text-foreground">
+                  {activity.title}
+                </h3>
+                {activity.short_description && (
+                  <p className="flex-1 text-sm leading-relaxed text-foreground-muted">
+                    {activity.short_description}
+                  </p>
+                )}
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  Learn more
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── Main Page ─────────────────────────────────────────────────────────────
-export default function HomePage() {
+export default async function HomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
@@ -723,6 +806,7 @@ export default function HomePage() {
         <AboutSection />
         <VisionGoalsSection />
         <WhatWeDoSection />
+        <FeaturedActivitiesSection />
         <EventsSection />
         <QuranVerseSection />
         <TestimonialsSection />
