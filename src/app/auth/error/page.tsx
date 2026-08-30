@@ -10,14 +10,15 @@ import {
 
 export default function AuthErrorPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+    <div className="bg-background flex min-h-screen items-center justify-center p-4">
       <Card className="w-full max-w-sm text-center">
         <CardHeader>
-          <CardTitle className="text-2xl font-bold text-destructive">
+          <CardTitle className="text-destructive text-2xl font-bold">
             Authentication Error
           </CardTitle>
           <CardDescription>
-            There was an issue signing you in. Please try again or contact support.
+            There was an issue signing you in. Please try again or contact
+            support.
           </CardDescription>
         </CardHeader>
         <CardContent>

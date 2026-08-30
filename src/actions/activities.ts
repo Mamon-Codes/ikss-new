@@ -22,7 +22,7 @@ export async function getPublishedActivities(): Promise<Activity[]> {
 }
 
 export async function getActivityBySlug(
-  slug: string,
+  slug: string
 ): Promise<Activity | null> {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -70,7 +70,7 @@ export async function getActivityById(id: string): Promise<Activity | null> {
 
 async function generateUniqueSlug(
   title: string,
-  excludeId?: string,
+  excludeId?: string
 ): Promise<string> {
   const supabase = await createClient();
   const baseSlug = slugify(title);
@@ -78,10 +78,7 @@ async function generateUniqueSlug(
   let counter = 1;
 
   while (true) {
-    const query = supabase
-      .from('activities')
-      .select('id')
-      .eq('slug', slug);
+    const query = supabase.from('activities').select('id').eq('slug', slug);
 
     if (excludeId) {
       query.neq('id', excludeId);
@@ -224,7 +221,7 @@ export async function toggleActivityPublished(id: string, published: boolean) {
 }
 
 export async function reorderActivities(
-  orderedIds: { id: string; display_order: number }[],
+  orderedIds: { id: string; display_order: number }[]
 ) {
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');

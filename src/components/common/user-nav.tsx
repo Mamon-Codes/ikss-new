@@ -44,10 +44,12 @@ export function UserNav({ user, role }: UserNavProps) {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{name}</p>
-            <p className="text-xs leading-none text-muted-foreground">{email}</p>
+            <p className="text-sm leading-none font-medium">{name}</p>
+            <p className="text-muted-foreground text-xs leading-none">
+              {email}
+            </p>
             {role && (
-              <p className="text-xs leading-none text-muted-foreground mt-1 font-semibold text-primary">
+              <p className="text-muted-foreground text-primary mt-1 text-xs leading-none font-semibold">
                 Role: {role}
               </p>
             )}
@@ -65,9 +67,7 @@ export function UserNav({ user, role }: UserNavProps) {
           )}
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => signOut()}>
-          Log out
-        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => signOut()}>Log out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

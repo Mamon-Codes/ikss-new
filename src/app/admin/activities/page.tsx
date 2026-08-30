@@ -12,7 +12,7 @@ export default async function AdminActivitiesPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Activities</h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             Manage activities and programs
           </p>
         </div>

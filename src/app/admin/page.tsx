@@ -1,4 +1,10 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
 export default function AdminPage() {
   return (
@@ -6,28 +12,24 @@ export default function AdminPage() {
       <Card>
         <CardHeader>
           <CardTitle>System Overview</CardTitle>
-          <CardDescription>
-            High-level metrics for IKSS admins.
-          </CardDescription>
+          <CardDescription>High-level metrics for IKSS admins.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">Everything is operational</div>
-          <p className="text-sm text-muted-foreground mt-2">
+          <p className="text-muted-foreground mt-2 text-sm">
             This protected route is restricted to users with the ADMIN role.
           </p>
         </CardContent>
       </Card>
-      
+
       <Card>
         <CardHeader>
           <CardTitle>Total Users</CardTitle>
-          <CardDescription>
-            Registered members of IKSS.
-          </CardDescription>
+          <CardDescription>Registered members of IKSS.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-4xl font-bold">12</div>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-muted-foreground mt-1 text-sm">
             +2 since last week
           </p>
         </CardContent>

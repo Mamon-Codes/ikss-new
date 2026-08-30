@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
 interface QuranVerse {
   arabic: string;
@@ -27,13 +27,11 @@ export function QuranVerseClient() {
         const ayahNumber = (dayOfYear % 286) + 1;
 
         const [arabicRes, translationRes] = await Promise.all([
-          fetch(
-            `https://api.alquran.cloud/v1/ayah/2:${ayahNumber}/ar.alafasy`
-          ),
+          fetch(`https://api.alquran.cloud/v1/ayah/2:${ayahNumber}/ar.alafasy`),
           fetch(`https://api.alquran.cloud/v1/ayah/2:${ayahNumber}/en.sahih`),
         ]);
 
-        if (!arabicRes.ok || !translationRes.ok) throw new Error("API error");
+        if (!arabicRes.ok || !translationRes.ok) throw new Error('API error');
 
         const arabicData = await arabicRes.json();
         const translationData = await translationRes.json();
@@ -54,26 +52,26 @@ export function QuranVerseClient() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-2xl rounded-2xl border border-border bg-surface p-8 text-center shadow-sm sm:p-12">
+    <div className="border-border bg-surface mx-auto max-w-2xl rounded-2xl border p-8 text-center shadow-sm sm:p-12">
       {/* Decorative bismillah accent */}
       <div className="mb-6 flex items-center justify-center">
-        <div className="h-px flex-1 bg-border" />
-        <span className="px-4 text-accent text-lg">✦</span>
-        <div className="h-px flex-1 bg-border" />
+        <div className="bg-border h-px flex-1" />
+        <span className="text-accent px-4 text-lg">✦</span>
+        <div className="bg-border h-px flex-1" />
       </div>
 
       {loading ? (
-        <div className="space-y-4 animate-pulse">
-          <div className="mx-auto h-8 w-3/4 rounded bg-surface-muted" />
-          <div className="mx-auto h-8 w-2/3 rounded bg-surface-muted" />
-          <div className="mx-auto mt-6 h-4 w-5/6 rounded bg-surface-muted" />
-          <div className="mx-auto h-4 w-4/6 rounded bg-surface-muted" />
-          <div className="mx-auto mt-4 h-3 w-1/3 rounded bg-surface-muted" />
+        <div className="animate-pulse space-y-4">
+          <div className="bg-surface-muted mx-auto h-8 w-3/4 rounded" />
+          <div className="bg-surface-muted mx-auto h-8 w-2/3 rounded" />
+          <div className="bg-surface-muted mx-auto mt-6 h-4 w-5/6 rounded" />
+          <div className="bg-surface-muted mx-auto h-4 w-4/6 rounded" />
+          <div className="bg-surface-muted mx-auto mt-4 h-3 w-1/3 rounded" />
         </div>
       ) : error ? (
         <div className="space-y-2">
           <p className="text-foreground-muted">
-            Unable to load today's verse.
+            Unable to load today&apos;s verse.
           </p>
           <button
             onClick={() => {
@@ -81,7 +79,7 @@ export function QuranVerseClient() {
               setLoading(true);
               window.location.reload();
             }}
-            className="text-sm text-primary underline hover:text-primary-hover"
+            className="text-primary hover:text-primary-hover text-sm underline"
           >
             Try again
           </button>
@@ -92,18 +90,18 @@ export function QuranVerseClient() {
           <p
             dir="rtl"
             lang="ar"
-            className="font-arabic text-2xl leading-[2] text-foreground sm:text-3xl"
+            className="font-arabic text-foreground text-2xl leading-[2] sm:text-3xl"
           >
             {verse.arabic}
           </p>
 
           {/* Translation */}
-          <p className="text-base leading-relaxed text-foreground-muted">
+          <p className="text-foreground-muted text-base leading-relaxed">
             &ldquo;{verse.translation}&rdquo;
           </p>
 
           {/* Reference */}
-          <p className="text-sm tracking-wide text-accent">
+          <p className="text-accent text-sm tracking-wide">
             {verse.surah} : Ayah {verse.ayah}
           </p>
         </div>
@@ -111,9 +109,9 @@ export function QuranVerseClient() {
 
       {/* Decorative bottom accent */}
       <div className="mt-6 flex items-center justify-center">
-        <div className="h-px flex-1 bg-border" />
-        <span className="px-4 text-accent text-lg">✦</span>
-        <div className="h-px flex-1 bg-border" />
+        <div className="bg-border h-px flex-1" />
+        <span className="text-accent px-4 text-lg">✦</span>
+        <div className="bg-border h-px flex-1" />
       </div>
     </div>
   );

@@ -1,15 +1,13 @@
-
-
 ## 1. Identity
 
-| Field | Value |
-|---|---|
-| Full Name | Islamic Knowledge Seekers of SUST (IKSS) |
-| Short Name | IKSS |
-| Institution | Shahjalal University of Science and Technology (SUST) |
-| Type | Dawah-oriented, social, non-political platform; registered SUST club |
-| Established | Late 2024 |
-| Motto | "Seeking Knowledge, Living Faith" |
+| Field       | Value                                                                |
+| ----------- | -------------------------------------------------------------------- |
+| Full Name   | Islamic Knowledge Seekers of SUST (IKSS)                             |
+| Short Name  | IKSS                                                                 |
+| Institution | Shahjalal University of Science and Technology (SUST)                |
+| Type        | Dawah-oriented, social, non-political platform; registered SUST club |
+| Established | Late 2024                                                            |
+| Motto       | "Seeking Knowledge, Living Faith"                                    |
 
 ---
 
@@ -48,14 +46,15 @@ Faith."
 5. **Community Building** — build a space to learn, reflect, and grow together.
 6. **Intellectual Development** — enable learning, thinking, and discussion.
 
-> *Note: Mission/Vision/Goals are derived from the official introduction,
-> not verbatim official statements. Mark as pending final confirmation.*
+> _Note: Mission/Vision/Goals are derived from the official introduction,
+> not verbatim official statements. Mark as pending final confirmation._
 
 ---
 
 ## 6. Activities
 
 **Knowledge-Seeking Programs**
+
 - Farz-e-Ain Ilm Course
 - Tajweed Education Course
 - Masail Course
@@ -76,6 +75,7 @@ Q&A, and guidance.
 Organized in 2025; received strong response across the SUST campus.
 
 Notable guests (officially confirmed):
+
 - Sheikh Abul Bashar Saiful Islam
 - Professor Mukhtar Ahmad
 - Historian Imran Raihan
@@ -88,24 +88,23 @@ Notable guests (officially confirmed):
 ## 8. Community Statement
 
 IKSS is more than a program-organizing platform. It represents:
+
 - **A Community** — connection with people focused on knowledge and growth.
 - **A Shared Journey** — learning from and with one another.
 - **Growth** — through knowledge, practice, and mutual cooperation.
 
 **Journey:** Learn → Reflect → Practice → Support → Grow
 
-
-
 ## 10. Contact & Social
 
-| Channel | Status |
-|---|---|
-| Email | `[OFFICIAL IKSS EMAIL REQUIRED]` |
-| Phone | `[OFFICIAL IKSS PHONE NUMBER REQUIRED]` |
-| Address | `[OFFICIAL IKSS ADDRESS REQUIRED]` |
-| Facebook | https://www.facebook.com/IKSSUST |
-| Instagram | `[OFFICIAL IKSS INSTAGRAM LINK REQUIRED]` |
-| YouTube | https://www.youtube.com/@IslamicKnowledgeSeekersofSUST |
+| Channel   | Status                                                 |
+| --------- | ------------------------------------------------------ |
+| Email     | `[OFFICIAL IKSS EMAIL REQUIRED]`                       |
+| Phone     | `[OFFICIAL IKSS PHONE NUMBER REQUIRED]`                |
+| Address   | `[OFFICIAL IKSS ADDRESS REQUIRED]`                     |
+| Facebook  | https://www.facebook.com/IKSSUST                       |
+| Instagram | `[OFFICIAL IKSS INSTAGRAM LINK REQUIRED]`              |
+| YouTube   | https://www.youtube.com/@IslamicKnowledgeSeekersofSUST |
 
 ---
 
@@ -114,4 +113,3 @@ IKSS is more than a program-organizing platform. It represents:
 - Official logo path: `src/public/branding/logo.png`
 - If missing: use `[OFFICIAL IKSS LOGO REQUIRED]`
 - Never design a substitute logo and present it as official.
-

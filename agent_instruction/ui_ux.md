@@ -4,10 +4,8 @@
 
 The design should communicate:
 
-Modern University Organization
-+
-Subtle Islamic Identity
-+
+Modern University Organization +
+Subtle Islamic Identity +
 Peaceful Knowledge-Oriented Experience
 
 Avoid excessive decoration.

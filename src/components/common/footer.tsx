@@ -1,9 +1,9 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from 'next/link';
+import Image from 'next/image';
 
 export function Footer() {
   return (
-    <footer id="contact" className="border-t border-border bg-surface">
+    <footer id="contact" className="border-border bg-surface border-t">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3">
           {/* Brand */}
@@ -17,35 +17,35 @@ export function Footer() {
                 className="h-9 w-9 rounded-full"
               />
               <div>
-                <p className="font-display text-base font-semibold text-foreground">
+                <p className="font-display text-foreground text-base font-semibold">
                   IKSS
                 </p>
-                <p className="text-xs text-foreground-muted">
+                <p className="text-foreground-muted text-xs">
                   Islamic Knowledge Seekers of SUST
                 </p>
               </div>
             </Link>
-            <p className="text-sm leading-relaxed text-foreground-muted">
+            <p className="text-foreground-muted text-sm leading-relaxed">
               Seeking Knowledge, Living Faith.
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground-muted">
+            <h4 className="text-foreground-muted text-sm font-semibold tracking-wider uppercase">
               Quick Links
             </h4>
             <ul className="space-y-2 text-sm">
               {[
-                { label: "About IKSS", href: "#about" },
-                { label: "Activities", href: "#activities" },
-                { label: "Events", href: "#events" },
-                { label: "Join IKSS", href: "/login" },
+                { label: 'About IKSS', href: '/about' },
+                { label: 'Activities', href: '/activities' },
+                { label: 'Events', href: '/events' },
+                { label: 'Join IKSS', href: '/login' },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-foreground-muted transition-colors hover:text-primary"
+                    className="text-foreground-muted hover:text-primary transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -56,7 +56,7 @@ export function Footer() {
 
           {/* Connect */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground-muted">
+            <h4 className="text-foreground-muted text-sm font-semibold tracking-wider uppercase">
               Connect
             </h4>
             <ul className="space-y-2 text-sm">
@@ -65,7 +65,7 @@ export function Footer() {
                   href="https://www.facebook.com/IKSSUST"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-foreground-muted transition-colors hover:text-primary"
+                  className="text-foreground-muted hover:text-primary inline-flex items-center gap-2 transition-colors"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +84,7 @@ export function Footer() {
                   href="https://www.youtube.com/@IslamicKnowledgeSeekersofSUST"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-foreground-muted transition-colors hover:text-primary"
+                  className="text-foreground-muted hover:text-primary inline-flex items-center gap-2 transition-colors"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -103,8 +103,8 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 border-t border-border pt-6 text-center">
-          <p className="text-xs text-foreground-muted">
+        <div className="border-border mt-10 border-t pt-6 text-center">
+          <p className="text-foreground-muted text-xs">
             © {new Date().getFullYear()} Islamic Knowledge Seekers of SUST
             (IKSS). All rights reserved.
           </p>

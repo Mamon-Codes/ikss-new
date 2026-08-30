@@ -53,7 +53,7 @@ export function ActivityTable({ activities }: ActivityTableProps) {
 
   if (activities.length === 0) {
     return (
-      <div className="rounded-lg border px-8 py-16 text-center text-muted-foreground">
+      <div className="text-muted-foreground rounded-lg border px-8 py-16 text-center">
         No activities yet. Create your first activity to get started.
       </div>
     );
@@ -79,7 +79,7 @@ export function ActivityTable({ activities }: ActivityTableProps) {
                 <GripVertical className="h-4 w-4" />
               </TableCell>
               <TableCell className="font-medium">{activity.title}</TableCell>
-              <TableCell className="text-sm text-muted-foreground">
+              <TableCell className="text-muted-foreground text-sm">
                 {activity.slug}
               </TableCell>
               <TableCell>
@@ -117,7 +117,7 @@ export function ActivityTable({ activities }: ActivityTableProps) {
                   >
                     <DialogTrigger asChild>
                       <Button variant="ghost" size="icon">
-                        <Trash2 className="h-4 w-4 text-destructive" />
+                        <Trash2 className="text-destructive h-4 w-4" />
                         <span className="sr-only">Delete</span>
                       </Button>
                     </DialogTrigger>
@@ -125,8 +125,9 @@ export function ActivityTable({ activities }: ActivityTableProps) {
                       <DialogHeader>
                         <DialogTitle>Delete Activity</DialogTitle>
                         <DialogDescription>
-                          Are you sure you want to delete &ldquo;{activity.title}&rdquo;
-                          ? This action cannot be undone.
+                          Are you sure you want to delete &ldquo;
+                          {activity.title}&rdquo; ? This action cannot be
+                          undone.
                         </DialogDescription>
                       </DialogHeader>
                       <DialogFooter>

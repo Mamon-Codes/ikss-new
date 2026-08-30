@@ -1,4 +1,7 @@
-import { getActivityBySlug, getPublishedActivities } from '@/actions/activities';
+import {
+  getActivityBySlug,
+  getPublishedActivities,
+} from '@/actions/activities';
 import { Navbar } from '@/components/common/navbar';
 import { Footer } from '@/components/common/footer';
 import { notFound } from 'next/navigation';
@@ -49,7 +52,7 @@ export default async function ActivityDetailPage({ params }: Props) {
         {/* Back Link */}
         <Link
           href="/activities"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-foreground-muted transition-colors hover:text-primary"
+          className="text-foreground-muted hover:text-primary mb-8 inline-flex items-center gap-2 text-sm font-medium transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Activities
@@ -57,7 +60,7 @@ export default async function ActivityDetailPage({ params }: Props) {
 
         {/* Cover Image */}
         {activity.cover_image && (
-          <div className="mb-8 overflow-hidden rounded-xl border border-border">
+          <div className="border-border mb-8 overflow-hidden rounded-xl border">
             <Image
               src={activity.cover_image}
               alt={activity.title}
@@ -69,24 +72,24 @@ export default async function ActivityDetailPage({ params }: Props) {
         )}
 
         {/* Title & Description */}
-        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        <h1 className="font-display text-foreground text-3xl font-bold tracking-tight sm:text-4xl">
           {activity.title}
         </h1>
 
         {activity.short_description && (
-          <p className="mt-4 text-lg leading-relaxed text-foreground-muted">
+          <p className="text-foreground-muted mt-4 text-lg leading-relaxed">
             {activity.short_description}
           </p>
         )}
 
         {/* Full description */}
         {activity.description && (
-          <div className="mt-8 border-t border-border pt-8">
+          <div className="border-border mt-8 border-t pt-8">
             <div className="prose prose-emerald max-w-none">
               {activity.description.split('\n').map((paragraph, i) => (
                 <p
                   key={i}
-                  className="mb-4 leading-relaxed text-foreground-muted"
+                  className="text-foreground-muted mb-4 leading-relaxed"
                 >
                   {paragraph}
                 </p>

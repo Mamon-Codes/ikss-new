@@ -8,7 +8,7 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const user = await getUser();
-  
+
   if (!user) {
     redirect('/login');
   }
@@ -18,7 +18,7 @@ export default async function DashboardLayout({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background px-6">
+      <header className="bg-background sticky top-0 z-10 flex h-16 items-center gap-4 border-b px-6">
         <div className="flex-1">
           <h1 className="text-xl font-bold tracking-tight">IKSS Dashboard</h1>
         </div>
@@ -26,9 +26,7 @@ export default async function DashboardLayout({
           <UserNav user={user} role={displayRole} />
         </div>
       </header>
-      <main className="flex-1 p-6 bg-muted/40">
-        {children}
-      </main>
+      <main className="bg-muted/40 flex-1 p-6">{children}</main>
     </div>
   );
 }

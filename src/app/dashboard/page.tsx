@@ -1,5 +1,11 @@
 import { getUser, getCurrentUserRole } from '@/lib/auth';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
 export default async function DashboardPage() {
   const user = await getUser();
@@ -16,12 +22,13 @@ export default async function DashboardPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">
-            This is your protected dashboard. Only authenticated users can see this.
+          <p className="text-muted-foreground text-sm">
+            This is your protected dashboard. Only authenticated users can see
+            this.
           </p>
         </CardContent>
       </Card>
-      
+
       {role === 'ADMIN' && (
         <Card className="border-primary/50 shadow-sm">
           <CardHeader>
@@ -31,10 +38,14 @@ export default async function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground">
-              You can access the Admin Panel to manage users, events, and other content.
+            <p className="text-muted-foreground text-sm">
+              You can access the Admin Panel to manage users, events, and other
+              content.
             </p>
-            <a href="/admin" className="text-primary hover:underline mt-2 inline-block text-sm">
+            <a
+              href="/admin"
+              className="text-primary mt-2 inline-block text-sm hover:underline"
+            >
               Go to Admin Panel &rarr;
             </a>
           </CardContent>

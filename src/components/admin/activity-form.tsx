@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { createActivity, updateActivity } from '@/actions/activities';
+import { ImageURLHelper } from '@/components/admin/image-url-helper';
 import type { Activity } from '@/types';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -23,7 +24,7 @@ type FormState = {
 
 async function handleCreate(
   _prevState: FormState,
-  formData: FormData,
+  formData: FormData
 ): Promise<FormState> {
   const result = await createActivity(formData);
   if ('error' in result && result.error) {
@@ -37,7 +38,7 @@ export function ActivityForm({ activity }: ActivityFormProps) {
 
   const boundUpdate = async (
     _prevState: FormState,
-    formData: FormData,
+    formData: FormData
   ): Promise<FormState> => {
     if (!activity) return { error: 'No activity to update' };
     const result = await updateActivity(activity.id, formData);
@@ -49,7 +50,7 @@ export function ActivityForm({ activity }: ActivityFormProps) {
 
   const [state, formAction, isPending] = useActionState(
     isEditing ? boundUpdate : handleCreate,
-    null,
+    null
   );
 
   const router = useRouter();
@@ -113,7 +114,7 @@ export function ActivityForm({ activity }: ActivityFormProps) {
           defaultValue={activity?.icon ?? ''}
           placeholder="e.g., BookOpen, Users, Mic, Heart, GraduationCap, Globe, Star"
         />
-        <p className="text-xs text-muted-foreground">
+        <p className="text-muted-foreground text-xs">
           Use a Lucide icon name. Available: BookOpen, Users, Mic, Heart,
           GraduationCap, Globe, Star
         </p>
@@ -121,7 +122,10 @@ export function ActivityForm({ activity }: ActivityFormProps) {
 
       {/* Cover Image */}
       <div className="space-y-2">
-        <Label htmlFor="cover_image">Cover Image URL</Label>
+        <div className="flex items-center justify-between">
+          <Label htmlFor="cover_image">Cover Image URL</Label>
+          <ImageURLHelper />
+        </div>
         <Input
           id="cover_image"
           name="cover_image"
@@ -140,7 +144,7 @@ export function ActivityForm({ activity }: ActivityFormProps) {
           min={0}
           defaultValue={activity?.display_order ?? 0}
         />
-        <p className="text-xs text-muted-foreground">
+        <p className="text-muted-foreground text-xs">
           Lower numbers appear first
         </p>
       </div>
@@ -153,7 +157,7 @@ export function ActivityForm({ activity }: ActivityFormProps) {
           defaultChecked={activity?.published ?? false}
           onCheckedChange={(checked: boolean) => {
             const hiddenInput = document.getElementById(
-              'published_hidden',
+              'published_hidden'
             ) as HTMLInputElement;
             if (hiddenInput) hiddenInput.value = String(checked);
           }}

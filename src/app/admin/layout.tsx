@@ -8,7 +8,7 @@ export default async function AdminLayout({
   children: React.ReactNode;
 }) {
   const user = await getUser();
-  
+
   if (!user) {
     redirect('/login');
   }
@@ -20,7 +20,7 @@ export default async function AdminLayout({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-primary text-primary-foreground px-6 shadow-sm">
+      <header className="bg-primary text-primary-foreground sticky top-0 z-10 flex h-16 items-center gap-4 border-b px-6 shadow-sm">
         <div className="flex-1">
           <h1 className="text-xl font-bold tracking-tight">IKSS Admin Panel</h1>
         </div>
@@ -29,22 +29,35 @@ export default async function AdminLayout({
         </div>
       </header>
       <div className="flex flex-1">
-        <aside className="w-64 flex-col border-r bg-muted/40 hidden md:flex">
+        <aside className="bg-muted/40 hidden w-64 flex-col border-r md:flex">
           <nav className="grid gap-2 p-4 text-sm font-medium">
-            <a href="/admin" className="flex items-center gap-3 rounded-lg px-3 py-2 text-primary transition-all bg-primary/10">
+            <a
+              href="/admin"
+              className="text-primary bg-primary/10 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
+            >
               Dashboard
             </a>
-            <a href="/admin/activities" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary hover:bg-primary/5">
+            <a
+              href="/admin/activities"
+              className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
+            >
               Activities
             </a>
-            <a href="/admin/users" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary hover:bg-primary/5">
+            <a
+              href="/admin/events"
+              className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
+            >
+              Events
+            </a>
+            <a
+              href="/admin/users"
+              className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
+            >
               Users
             </a>
           </nav>
         </aside>
-        <main className="flex-1 p-6">
-          {children}
-        </main>
+        <main className="flex-1 p-6">{children}</main>
       </div>
     </div>
   );

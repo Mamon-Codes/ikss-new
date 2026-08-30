@@ -58,13 +58,13 @@ This 3-layer structure is what makes theming maintainable: dark mode, seasonal a
 
 ```css
 /* Emerald (primary brand hue) */
---emerald-50:  #f1f8f4;
+--emerald-50: #f1f8f4;
 --emerald-100: #dcece1;
 --emerald-200: #b7d8c5;
 --emerald-300: #8cbfa4;
 --emerald-400: #5c9d7d;
 --emerald-500: #2f7a5c;
---emerald-600: #1f5f47;   /* primary brand anchor */
+--emerald-600: #1f5f47; /* primary brand anchor */
 --emerald-700: #184a38;
 --emerald-800: #123529;
 --emerald-900: #0b241c;
@@ -73,30 +73,30 @@ This 3-layer structure is what makes theming maintainable: dark mode, seasonal a
 --gold-100: #faf1da;
 --gold-200: #f2e0ac;
 --gold-300: #e6c876;
---gold-400: #d4af5a;      /* accent anchor */
+--gold-400: #d4af5a; /* accent anchor */
 --gold-500: #b8933f;
 --gold-600: #93752f;
 
 /* Cream / neutral warm base */
---cream-50:  #fffdf8;
+--cream-50: #fffdf8;
 --cream-100: #fbf7ee;
---cream-200: #f4ecd9;      /* light-mode base surface */
+--cream-200: #f4ecd9; /* light-mode base surface */
 --cream-300: #e9dfc4;
 
 /* Charcoal / neutral ink scale */
---charcoal-50:  #f4f5f4;
+--charcoal-50: #f4f5f4;
 --charcoal-100: #e4e6e4;
 --charcoal-300: #a9afa9;
 --charcoal-500: #6b716b;
 --charcoal-700: #3c413d;
 --charcoal-800: #262a26;
---charcoal-900: #141714;   /* dark-mode base surface */
+--charcoal-900: #141714; /* dark-mode base surface */
 
 /* Status primitives */
---red-500:    #c0392b;   /* rejected / error */
---amber-500:  #c98a1f;   /* pending / warning */
---blue-500:   #2f6f9e;   /* informational */
---green-500:  #2f7a5c;   /* verified / success — reuses emerald-500 */
+--red-500: #c0392b; /* rejected / error */
+--amber-500: #c98a1f; /* pending / warning */
+--blue-500: #2f6f9e; /* informational */
+--green-500: #2f7a5c; /* verified / success — reuses emerald-500 */
 ```
 
 ### 3.3 Layer 2 — Semantic Tokens (what components actually use)
@@ -104,66 +104,66 @@ This 3-layer structure is what makes theming maintainable: dark mode, seasonal a
 ```css
 :root {
   /* Surfaces */
-  --background:            var(--cream-100);
-  --surface:                #ffffff;
-  --surface-muted:          var(--cream-200);
-  --surface-elevated:       #ffffff;         /* cards, modals */
-  --border:                 var(--charcoal-100);
-  --border-strong:          var(--charcoal-300);
+  --background: var(--cream-100);
+  --surface: #ffffff;
+  --surface-muted: var(--cream-200);
+  --surface-elevated: #ffffff; /* cards, modals */
+  --border: var(--charcoal-100);
+  --border-strong: var(--charcoal-300);
 
   /* Text */
-  --foreground:              var(--charcoal-900);
-  --foreground-muted:        var(--charcoal-500);
-  --foreground-on-primary:   #ffffff;
-  --foreground-on-accent:    var(--charcoal-900);
+  --foreground: var(--charcoal-900);
+  --foreground-muted: var(--charcoal-500);
+  --foreground-on-primary: #ffffff;
+  --foreground-on-accent: var(--charcoal-900);
 
   /* Brand */
-  --primary:                 var(--emerald-600);
-  --primary-hover:           var(--emerald-700);
-  --primary-muted:           var(--emerald-50);
-  --accent:                  var(--gold-400);
-  --accent-hover:            var(--gold-500);
-  --accent-muted:            var(--gold-100);
+  --primary: var(--emerald-600);
+  --primary-hover: var(--emerald-700);
+  --primary-muted: var(--emerald-50);
+  --accent: var(--gold-400);
+  --accent-hover: var(--gold-500);
+  --accent-muted: var(--gold-100);
 
   /* Status (used consistently for payment/membership states) */
-  --status-pending:          var(--amber-500);
-  --status-pending-bg:       #fbf1de;
-  --status-verified:         var(--green-500);
-  --status-verified-bg:      var(--emerald-50);
-  --status-rejected:         var(--red-500);
-  --status-rejected-bg:      #fbe9e6;
-  --status-info:             var(--blue-500);
-  --status-info-bg:          #e8f1f7;
+  --status-pending: var(--amber-500);
+  --status-pending-bg: #fbf1de;
+  --status-verified: var(--green-500);
+  --status-verified-bg: var(--emerald-50);
+  --status-rejected: var(--red-500);
+  --status-rejected-bg: #fbe9e6;
+  --status-info: var(--blue-500);
+  --status-info-bg: #e8f1f7;
 
   /* Focus / interaction */
-  --ring:                    var(--emerald-500);
-  --overlay:                 rgba(11, 36, 28, 0.55); /* modal backdrop, tinted not pure black */
+  --ring: var(--emerald-500);
+  --overlay: rgba(11, 36, 28, 0.55); /* modal backdrop, tinted not pure black */
 }
 
 .dark {
-  --background:              var(--charcoal-900);
-  --surface:                 var(--charcoal-800);
-  --surface-muted:           #1c201d;
-  --surface-elevated:        #202520;
-  --border:                  var(--charcoal-700);
-  --border-strong:           var(--charcoal-500);
+  --background: var(--charcoal-900);
+  --surface: var(--charcoal-800);
+  --surface-muted: #1c201d;
+  --surface-elevated: #202520;
+  --border: var(--charcoal-700);
+  --border-strong: var(--charcoal-500);
 
-  --foreground:               var(--cream-100);
-  --foreground-muted:         var(--charcoal-300);
-  --foreground-on-primary:    #ffffff;
-  --foreground-on-accent:     var(--charcoal-900);
+  --foreground: var(--cream-100);
+  --foreground-muted: var(--charcoal-300);
+  --foreground-on-primary: #ffffff;
+  --foreground-on-accent: var(--charcoal-900);
 
-  --primary:                  var(--emerald-500);
-  --primary-hover:            var(--emerald-400);
-  --primary-muted:            #16281f;
-  --accent:                   var(--gold-400);
-  --accent-hover:             var(--gold-300);
-  --accent-muted:             #2a2412;
+  --primary: var(--emerald-500);
+  --primary-hover: var(--emerald-400);
+  --primary-muted: #16281f;
+  --accent: var(--gold-400);
+  --accent-hover: var(--gold-300);
+  --accent-muted: #2a2412;
 
-  --status-pending-bg:        #2c2311;
-  --status-verified-bg:       #10251c;
-  --status-rejected-bg:       #2b1815;
-  --status-info-bg:           #142430;
+  --status-pending-bg: #2c2311;
+  --status-verified-bg: #10251c;
+  --status-rejected-bg: #2b1815;
+  --status-info-bg: #142430;
 }
 ```
 
@@ -172,22 +172,24 @@ Dark mode is optional for V1 launch, but the token file must be built with both 
 ### 3.4 Typography Tokens
 
 ```css
---font-sans:    "Inter", ui-sans-serif, system-ui, sans-serif;   /* UI + English body */
---font-display: "Fraunces", Georgia, serif;                       /* headings, hero */
---font-arabic:  "Noto Naskh Arabic", "Amiri", serif;               /* Quran verse only */
+--font-sans:
+  'Inter', ui-sans-serif, system-ui, sans-serif; /* UI + English body */
+--font-display: 'Fraunces', Georgia, serif; /* headings, hero */
+--font-arabic: 'Noto Naskh Arabic', 'Amiri', serif; /* Quran verse only */
 
---text-xs:    0.75rem;   /* 12px */
---text-sm:    0.875rem;  /* 14px */
---text-base:  1rem;      /* 16px */
---text-lg:    1.125rem;  /* 18px */
---text-xl:    1.25rem;   /* 20px */
---text-2xl:   1.5rem;    /* 24px */
---text-3xl:   1.875rem;  /* 30px */
---text-4xl:   2.25rem;   /* 36px */
---text-5xl:   3rem;      /* 48px, hero headline only */
+--text-xs: 0.75rem; /* 12px */
+--text-sm: 0.875rem; /* 14px */
+--text-base: 1rem; /* 16px */
+--text-lg: 1.125rem; /* 18px */
+--text-xl: 1.25rem; /* 20px */
+--text-2xl: 1.5rem; /* 24px */
+--text-3xl: 1.875rem; /* 30px */
+--text-4xl: 2.25rem; /* 36px */
+--text-5xl: 3rem; /* 48px, hero headline only */
 ```
 
 Rules:
+
 - `--font-display` is used only for section headings and the hero — never for body copy or UI labels.
 - `--font-arabic` is used only for Quran verse text, with `line-height: 2` minimum and `dir="rtl"`.
 - Body copy always uses `--font-sans` at `--text-base` or `--text-lg`, never smaller than `--text-sm` for readable paragraphs.
@@ -196,15 +198,21 @@ Rules:
 
 ```css
 /* Spacing scale (4px base unit) */
---space-1: 0.25rem;  --space-2: 0.5rem;   --space-3: 0.75rem;
---space-4: 1rem;     --space-6: 1.5rem;   --space-8: 2rem;
---space-12: 3rem;    --space-16: 4rem;    --space-24: 6rem;
+--space-1: 0.25rem;
+--space-2: 0.5rem;
+--space-3: 0.75rem;
+--space-4: 1rem;
+--space-6: 1.5rem;
+--space-8: 2rem;
+--space-12: 3rem;
+--space-16: 4rem;
+--space-24: 6rem;
 
 /* Radius */
---radius-sm: 0.375rem;   /* inputs, badges */
---radius-md: 0.625rem;   /* buttons, small cards */
---radius-lg: 1rem;       /* cards, modals */
---radius-full: 9999px;   /* pills, avatars */
+--radius-sm: 0.375rem; /* inputs, badges */
+--radius-md: 0.625rem; /* buttons, small cards */
+--radius-lg: 1rem; /* cards, modals */
+--radius-full: 9999px; /* pills, avatars */
 
 /* Shadow (soft, never harsh) */
 --shadow-sm: 0 1px 2px rgba(11, 36, 28, 0.06);
@@ -269,6 +277,7 @@ Learn. Reflect. Serve. Grow.
 ```
 
 Styling:
+
 - Headline uses `--font-display` at `--text-5xl` (scale down to `--text-3xl` on 360–412px).
 - Background uses `--background`, with an optional very low-opacity geometric motif (max 6% opacity) — never a busy pattern.
 - Primary CTA (`Join IKSS`) uses `--primary` fill; secondary CTA (`Explore IKSS`) uses an outline/ghost style with `--border-strong`.
@@ -350,14 +359,17 @@ Surah X : Ayah Y
 Container: `--surface-elevated`, `--radius-lg`, `--shadow-sm`, generous padding (`--space-8`+), centered, visually the calmest section on the page — no card hover animation here.
 
 Arabic:
+
 - `dir="rtl"`, `--font-arabic`
 - Size: `--text-2xl` to `--text-3xl`
 - `line-height: 2`
 
 English translation:
+
 - `--font-sans`, `--text-base`, `--foreground-muted`
 
 Reference line (`Surah X : Ayah Y`):
+
 - `--text-sm`, `--accent` color, letter-spacing slightly increased
 
 Loading / error state must reuse the same container shape (skeleton, then graceful fallback message) so the section never collapses or jumps.
@@ -436,12 +448,12 @@ Explain the process clearly directly above the form fields, not in a separate he
 
 Status pill component — this is the canonical mapping every part of the app (dashboard, admin table, application detail) must reuse:
 
-| State | Token background | Token text | Icon |
-|---|---|---|---|
-| Payment Submitted | `--status-info-bg` | `--status-info` | clock |
-| Pending Verification | `--status-pending-bg` | `--status-pending` | hourglass |
-| Payment Verified | `--status-verified-bg` | `--status-verified` | check-circle |
-| Payment Rejected | `--status-rejected-bg` | `--status-rejected` | x-circle |
+| State                | Token background       | Token text          | Icon         |
+| -------------------- | ---------------------- | ------------------- | ------------ |
+| Payment Submitted    | `--status-info-bg`     | `--status-info`     | clock        |
+| Pending Verification | `--status-pending-bg`  | `--status-pending`  | hourglass    |
+| Payment Verified     | `--status-verified-bg` | `--status-verified` | check-circle |
+| Payment Rejected     | `--status-rejected-bg` | `--status-rejected` | x-circle     |
 
 No component should invent its own color for a status badge — it must reference this table.
 
