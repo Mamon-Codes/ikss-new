@@ -5,6 +5,7 @@ import { Footer } from '@/components/common/footer';
 import { QuranVerseClient } from '@/components/home/quran-verse-client';
 import { getPublishedActivities } from '@/actions/activities';
 import { getUpcomingEvents } from '@/actions/events';
+import { EventCard } from '@/components/event-card';
 import {
   BookOpen,
   Users,
@@ -379,26 +380,6 @@ async function EventsSection() {
     events = [];
   }
 
-  const eventTypeLabels: Record<string, string> = {
-    WEEKLY: 'Weekly',
-    MONTHLY: 'Monthly',
-    SEASONAL: 'Seasonal',
-    SPECIAL: 'Special',
-    WORKSHOP: 'Workshop',
-    DAHWAH: 'Dawah',
-    SOCIAL: 'Social',
-    OTHER: 'Other',
-  };
-
-  function formatEventDate(startAt: string | null): string {
-    if (!startAt) return 'Date TBA';
-    return new Date(startAt).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
-  }
-
   return (
     <section id="events" className="bg-background py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -428,33 +409,7 @@ async function EventsSection() {
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => (
-              <Link
-                key={event.id}
-                href={`/events/${event.slug}`}
-                className="border-border bg-surface group flex flex-col rounded-2xl border p-6 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="bg-primary-muted text-primary rounded-full px-2.5 py-0.5 text-xs font-medium">
-                    {eventTypeLabels[event.event_type] || event.event_type}
-                  </span>
-                </div>
-                <h3 className="font-display text-foreground group-hover:text-primary text-base font-semibold">
-                  {event.title}
-                </h3>
-                <p className="text-foreground-muted mt-2 flex-1 text-sm leading-relaxed">
-                  {event.description.slice(0, 120)}...
-                </p>
-                <div className="text-foreground-muted mt-4 flex items-center gap-2 text-xs">
-                  <span>📅</span>
-                  <span>{formatEventDate(event.start_at)}</span>
-                  {event.location && (
-                    <>
-                      <span className="mx-1">·</span>
-                      <span>📍 {event.location}</span>
-                    </>
-                  )}
-                </div>
-              </Link>
+              <EventCard key={event.id} event={event} />
             ))}
           </div>
         )}
