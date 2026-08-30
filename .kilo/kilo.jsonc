@@ -1,0 +1,12 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "permission": {
+    "edit": {
+      "DOCUMENTATION.md": "allow"
+    },
+    "bash": {
+      "cat *> *": "allow",
+      "echo *> *": "allow"
+    }
+  }
+}

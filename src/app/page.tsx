@@ -5,6 +5,7 @@ import { Footer } from '@/components/common/footer';
 import { QuranVerseClient } from '@/components/home/quran-verse-client';
 import { getPublishedActivities } from '@/actions/activities';
 import { getUpcomingEvents } from '@/actions/events';
+import { getDailyQuranVerse } from '@/actions/quran';
 import { EventCard } from '@/components/event-card';
 import {
   BookOpen,
@@ -419,7 +420,9 @@ async function EventsSection() {
 }
 
 // ─── Quran Verse Section ───────────────────────────────────────────────────
-function QuranVerseSection() {
+async function QuranVerseSection() {
+  const verse = await getDailyQuranVerse();
+
   return (
     <section className="bg-surface-muted py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -435,7 +438,7 @@ function QuranVerseSection() {
           </p>
         </div>
         <div className="mt-10">
-          <QuranVerseClient />
+          <QuranVerseClient verse={verse} />
         </div>
       </div>
     </section>
