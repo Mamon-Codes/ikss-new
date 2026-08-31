@@ -57,6 +57,12 @@ export default async function AdminLayout({
               Membership
             </Link>
             <Link
+              href="/admin/reviews"
+              className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
+            >
+              Reviews
+            </Link>
+            <Link
               href="/admin/users"
               className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
             >

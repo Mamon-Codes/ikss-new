@@ -6,7 +6,11 @@ import { QuranVerseClient } from '@/components/home/quran-verse-client';
 import { getPublishedActivities } from '@/actions/activities';
 import { getUpcomingEvents } from '@/actions/events';
 import { getDailyQuranVerse } from '@/actions/quran';
+import { getPublicReviews } from '@/actions/reviews';
+import { getUser } from '@/lib/auth';
 import { EventCard } from '@/components/event-card';
+import { ReviewCard } from '@/components/reviews/review-card';
+import { ReviewFormModal } from '@/components/reviews/review-form-modal';
 import {
   BookOpen,
   Users,
@@ -81,7 +85,7 @@ function HeroSection() {
               Explore IKSS
             </a>
             <Link
-              href="/login"
+              href="/join"
               className="border-border-strong bg-surface text-foreground hover:bg-surface-muted rounded-xl border px-6 py-3 text-sm font-semibold shadow-sm transition-all hover:shadow-md"
             >
               Join Our Community →
@@ -446,72 +450,62 @@ async function QuranVerseSection() {
 }
 
 // ─── Member Experiences ────────────────────────────────────────────────────
-function TestimonialsSection() {
-  const testimonials = [
-    {
-      quote:
-        'IKSS gave me something university classes could not — a sense of purpose. The weekly halaqas completely changed how I approach my studies and my deen.',
-      name: 'Md. Ariful Islam',
-      dept: 'Computer Science & Engineering, 2023',
-      initials: 'AI',
-    },
-    {
-      quote:
-        'I joined IKSS in my first semester not knowing anyone. Within months I had brothers who genuinely cared about my growth — academically and spiritually.',
-      name: 'Abdullah Al-Mamun',
-      dept: 'Civil Engineering, 2022',
-      initials: 'AA',
-    },
-    {
-      quote:
-        'The Islamic Conference was unlike anything on campus. Hearing scholars speak live and connecting with hundreds of Muslim students — it was truly transformative.',
-      name: 'Rahima Khanam',
-      dept: 'Business Administration, 2024',
-      initials: 'RK',
-    },
-  ];
+async function TestimonialsSection() {
+  const reviews = await getPublicReviews(6).catch(() => []);
+  const user = await getUser();
+
+  // Authenticated users go straight to reviews page; guests go through OAuth
+  const shareHref = user ? '/reviews' : '/login?next=/reviews';
 
   return (
     <section className="bg-background py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-accent mb-3 text-xs font-semibold tracking-widest uppercase">
-            From Our Members
-          </p>
-          <h2 className="font-display text-foreground text-3xl font-bold sm:text-4xl">
-            Member Experiences
-          </h2>
-          <p className="text-foreground-muted mt-4 text-sm">
-            Real stories from students whose time with IKSS shaped who they
-            became.
-          </p>
+        <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-accent mb-3 text-xs font-semibold tracking-widest uppercase">
+              From Our Members
+            </p>
+            <h2 className="font-display text-foreground text-3xl font-bold sm:text-4xl">
+              Member Experiences
+            </h2>
+            <p className="text-foreground-muted mt-4 text-sm">
+              Real stories from students whose time with IKSS shaped who they
+              became.
+            </p>
+          </div>
+          <Link
+            href="/reviews"
+            className="text-primary hover:text-primary-hover self-start text-sm font-medium underline underline-offset-4 sm:self-auto"
+          >
+            View all reviews →
+          </Link>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((t) => (
-            <div
-              key={t.name}
-              className="border-border bg-surface flex flex-col rounded-2xl border p-7 shadow-sm"
+        {reviews.length === 0 ? (
+          <div className="border-border bg-surface rounded-2xl border px-8 py-16 text-center">
+            <p className="text-foreground-muted">
+              No reviews yet. Be the first to share your experience!
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {reviews.map((review) => (
+              <ReviewCard key={review.id} review={review} />
+            ))}
+          </div>
+        )}
+
+        <div className="mt-10 text-center">
+          {user ? (
+            <ReviewFormModal triggerLabel="Share your experience" />
+          ) : (
+            <Link
+              href={shareHref}
+              className="bg-primary text-foreground-on-primary hover:bg-primary-hover inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold shadow-sm transition-all hover:shadow-md"
             >
-              <div className="font-display text-accent/40 mb-4 text-5xl leading-none">
-                &ldquo;
-              </div>
-              <p className="text-foreground-muted flex-1 text-sm leading-relaxed">
-                {t.quote}
-              </p>
-              <div className="mt-6 flex items-center gap-3">
-                <div className="bg-primary-muted text-primary flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold">
-                  {t.initials}
-                </div>
-                <div>
-                  <p className="text-foreground text-sm font-semibold">
-                    {t.name}
-                  </p>
-                  <p className="text-foreground-muted text-xs">{t.dept}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+              Share your experience <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
         </div>
       </div>
     </section>
@@ -631,7 +625,7 @@ function JoinCTASection() {
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
               <Link
-                href="/login"
+                href="/join"
                 className="bg-surface text-primary hover:bg-surface-muted rounded-xl px-6 py-3 text-sm font-semibold shadow-sm transition-all hover:shadow-md"
               >
                 Join IKSS Today

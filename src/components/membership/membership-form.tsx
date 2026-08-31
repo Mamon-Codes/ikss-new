@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
@@ -43,10 +44,21 @@ export function MembershipForm({
   currency,
   userEmail,
 }: MembershipFormProps) {
+  const router = useRouter();
   const [step, setStep] = useState(0);
   const [submitResult, setSubmitResult] = useState<SubmitResult>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+
+  // Redirect to homepage after successful submission
+  useEffect(() => {
+    if (submitResult?.success) {
+      const timer = setTimeout(() => {
+        router.push('/');
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [submitResult, router]);
 
   const form = useForm<FullApplicationData>({
     resolver: zodResolver(fullApplicationSchema),
@@ -134,9 +146,9 @@ export function MembershipForm({
               Save this for future reference
             </p>
           </div>
-          <Button variant="outline" onClick={() => window.location.reload()}>
-            View Application Status
-          </Button>
+          <p className="text-sm text-gray-500">
+            Redirecting to homepage in a few seconds...
+          </p>
         </CardContent>
       </Card>
     );

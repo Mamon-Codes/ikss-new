@@ -1,5 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import { getMyApplication, getMembershipSettings } from '@/actions/membership';
 import { ApplicationStatusCard } from '@/components/membership/application-status-card';
 import { MembershipForm } from '@/components/membership/membership-form';
@@ -29,20 +31,25 @@ export default async function JoinPage() {
   const membershipFee = settings?.membership_fee ?? 100;
   const currency = settings?.currency ?? 'BDT';
 
-  // If user already applied, show status page instead of form
+  // If user already applied, redirect to homepage (they can access dashboard via avatar)
   if (existingApplication) {
-    return (
-      <main className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 py-12">
-        <div className="mx-auto max-w-2xl px-4">
-          <ApplicationStatusCard application={existingApplication} />
-        </div>
-      </main>
-    );
+    redirect('/');
   }
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 py-12">
       <div className="mx-auto max-w-3xl px-4">
+        {/* Back to home */}
+        <div className="mb-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 transition-colors hover:text-green-700"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to Home
+          </Link>
+        </div>
+
         {/* Header */}
         <div className="mb-10 text-center">
           <h1 className="text-3xl font-bold text-gray-900">Join IKSS</h1>
