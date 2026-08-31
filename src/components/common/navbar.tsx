@@ -61,7 +61,7 @@ export function Navbar() {
               Log in
             </Link>
             <Link
-              href="/login"
+              href="/join"
               className="bg-primary text-foreground-on-primary hover:bg-primary-hover rounded-md px-4 py-2 text-sm font-medium transition-colors"
               style={{
                 transitionDuration: 'var(--duration-fast)',
@@ -136,7 +136,7 @@ export function Navbar() {
                 Log in
               </Link>
               <Link
-                href="/login"
+                href="/join"
                 className="bg-primary text-foreground-on-primary hover:bg-primary-hover rounded-md px-4 py-2.5 text-center text-sm font-medium transition-colors"
               >
                 Join IKSS

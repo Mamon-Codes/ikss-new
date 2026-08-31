@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { getUser, getCurrentUserRole } from '@/lib/auth';
 import { UserNav } from '@/components/common/user-nav';
 import { redirect } from 'next/navigation';
@@ -31,30 +32,36 @@ export default async function AdminLayout({
       <div className="flex flex-1">
         <aside className="bg-muted/40 hidden w-64 flex-col border-r md:flex">
           <nav className="grid gap-2 p-4 text-sm font-medium">
-            <a
+            <Link
               href="/admin"
               className="text-primary bg-primary/10 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
             >
               Dashboard
-            </a>
-            <a
+            </Link>
+            <Link
               href="/admin/activities"
               className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
             >
               Activities
-            </a>
-            <a
+            </Link>
+            <Link
               href="/admin/events"
               className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
             >
               Events
-            </a>
-            <a
+            </Link>
+            <Link
+              href="/admin/membership"
+              className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
+            >
+              Membership
+            </Link>
+            <Link
               href="/admin/users"
               className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
             >
               Users
-            </a>
+            </Link>
           </nav>
         </aside>
         <main className="flex-1 p-6">{children}</main>
