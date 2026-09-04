@@ -1,9 +1,22 @@
 import Link from 'next/link';
 import { getMyReviews } from '@/actions/reviews';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ReviewFormModal } from '@/components/reviews/review-form-modal';
-import { MessageSquare, CheckCircle, Clock, XCircle, ArrowRight, Plus } from 'lucide-react';
+import {
+  MessageSquare,
+  CheckCircle,
+  Clock,
+  XCircle,
+  ArrowRight,
+  Plus,
+} from 'lucide-react';
 
 export default async function DashboardReviewsPage() {
   const { data: reviews } = await getMyReviews();
@@ -65,11 +78,14 @@ export default async function DashboardReviewsPage() {
                         </span>
                       )}
                       <span className="text-xs text-gray-400">
-                        {new Date(review.created_at).toLocaleDateString('en-BD', {
-                          month: 'short',
-                          day: 'numeric',
-                          year: 'numeric',
-                        })}
+                        {new Date(review.created_at).toLocaleDateString(
+                          'en-BD',
+                          {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                          }
+                        )}
                       </span>
                     </div>
                   </div>
@@ -95,7 +111,7 @@ export default async function DashboardReviewsPage() {
             <CardContent className="py-8 text-center">
               <MessageSquare className="text-border mx-auto mb-3 h-10 w-10" />
               <p className="text-muted-foreground text-sm">
-                You haven't submitted any reviews yet.
+                You haven&apos;t submitted any reviews yet.
               </p>
               <p className="text-muted-foreground mt-1 text-xs">
                 Use the form above to share your experience.

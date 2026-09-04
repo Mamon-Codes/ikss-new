@@ -58,7 +58,8 @@ export function ReviewTable({
 }: ReviewTableProps) {
   const router = useRouter();
   const [search, setSearch] = useState(currentSearch);
-  const [selectedReview, setSelectedReview] = useState<ReviewWithProfile | null>(null);
+  const [selectedReview, setSelectedReview] =
+    useState<ReviewWithProfile | null>(null);
   const [moderationNote, setModerationNote] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
@@ -77,7 +78,11 @@ export function ReviewTable({
 
   async function handleApprove(reviewId: string) {
     setIsProcessing(true);
-    const result = await adminModerateReview(reviewId, 'APPROVED', moderationNote || undefined);
+    const result = await adminModerateReview(
+      reviewId,
+      'APPROVED',
+      moderationNote || undefined
+    );
     setIsProcessing(false);
 
     if (result.success) {
@@ -89,7 +94,11 @@ export function ReviewTable({
 
   async function handleReject(reviewId: string) {
     setIsProcessing(true);
-    const result = await adminModerateReview(reviewId, 'REJECTED', moderationNote || undefined);
+    const result = await adminModerateReview(
+      reviewId,
+      'REJECTED',
+      moderationNote || undefined
+    );
     setIsProcessing(false);
 
     if (result.success) {
@@ -127,7 +136,8 @@ export function ReviewTable({
             >
               {status === 'ALL'
                 ? 'All'
-                : (statusBadge[status as keyof typeof statusBadge]?.label ?? status)}
+                : (statusBadge[status as keyof typeof statusBadge]?.label ??
+                  status)}
             </button>
           ))}
         </div>
@@ -262,7 +272,10 @@ export function ReviewTable({
       </div>
 
       {/* Review detail / moderate dialog */}
-      <Dialog open={!!selectedReview} onOpenChange={() => setSelectedReview(null)}>
+      <Dialog
+        open={!!selectedReview}
+        onOpenChange={() => setSelectedReview(null)}
+      >
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>Review Details</DialogTitle>
@@ -329,7 +342,9 @@ export function ReviewTable({
             {selectedReview?.status !== 'REJECTED' && (
               <Button
                 variant="destructive"
-                onClick={() => selectedReview && handleReject(selectedReview.id)}
+                onClick={() =>
+                  selectedReview && handleReject(selectedReview.id)
+                }
                 disabled={isProcessing}
               >
                 Reject
@@ -337,7 +352,9 @@ export function ReviewTable({
             )}
             {selectedReview?.status !== 'APPROVED' && (
               <Button
-                onClick={() => selectedReview && handleApprove(selectedReview.id)}
+                onClick={() =>
+                  selectedReview && handleApprove(selectedReview.id)
+                }
                 disabled={isProcessing}
                 className="bg-green-600 hover:bg-green-700"
               >
@@ -349,7 +366,10 @@ export function ReviewTable({
       </Dialog>
 
       {/* Delete confirmation dialog */}
-      <Dialog open={!!deleteConfirm} onOpenChange={() => setDeleteConfirm(null)}>
+      <Dialog
+        open={!!deleteConfirm}
+        onOpenChange={() => setDeleteConfirm(null)}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Delete Review</DialogTitle>

@@ -1,10 +1,12 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
-import { getCurrentUserRole } from '@/lib/auth';
+import { getCurrentUserRole, getUser } from '@/lib/auth';
 import { slugify } from '@/lib/utils';
 import { activityFormSchema } from '@/lib/validations/activity';
 import { revalidatePath } from 'next/cache';
+import { logAdminAction } from '@/actions/audit';
+import { ADMIN_ACTIONS } from '@/lib/constants/admin-actions';
 import type { Activity } from '@/types';
 
 // ─── Public Queries ────────────────────────────────────────
@@ -98,6 +100,7 @@ export async function createActivity(formData: FormData) {
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');
 
+  const user = await getUser();
   const rawData = {
     title: formData.get('title') as string,
     short_description: formData.get('short_description') as string,
@@ -116,16 +119,20 @@ export async function createActivity(formData: FormData) {
   const slug = await generateUniqueSlug(parsed.data.title);
 
   const supabase = await createClient();
-  const { error } = await supabase.from('activities').insert({
-    title: parsed.data.title,
-    slug,
-    short_description: parsed.data.short_description || null,
-    description: parsed.data.description || null,
-    icon: parsed.data.icon || null,
-    cover_image: parsed.data.cover_image || null,
-    display_order: parsed.data.display_order,
-    published: parsed.data.published,
-  });
+  const { data, error } = await supabase
+    .from('activities')
+    .insert({
+      title: parsed.data.title,
+      slug,
+      short_description: parsed.data.short_description || null,
+      description: parsed.data.description || null,
+      icon: parsed.data.icon || null,
+      cover_image: parsed.data.cover_image || null,
+      display_order: parsed.data.display_order,
+      published: parsed.data.published,
+    })
+    .select('id')
+    .single();
 
   if (error) {
     return { error: error.message };
@@ -134,6 +141,12 @@ export async function createActivity(formData: FormData) {
   revalidatePath('/admin/activities');
   revalidatePath('/activities');
   revalidatePath('/');
+  await logAdminAction(
+    user?.id ?? '',
+    ADMIN_ACTIONS.CREATED_ACTIVITY,
+    'activities',
+    data?.id
+  );
   return { success: true };
 }
 
@@ -141,6 +154,7 @@ export async function updateActivity(id: string, formData: FormData) {
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');
 
+  const user = await getUser();
   const rawData = {
     title: formData.get('title') as string,
     short_description: formData.get('short_description') as string,
@@ -180,6 +194,12 @@ export async function updateActivity(id: string, formData: FormData) {
   revalidatePath('/admin/activities');
   revalidatePath('/activities');
   revalidatePath('/');
+  await logAdminAction(
+    user?.id ?? '',
+    ADMIN_ACTIONS.UPDATED_ACTIVITY,
+    'activities',
+    id
+  );
   return { success: true };
 }
 
@@ -187,6 +207,7 @@ export async function deleteActivity(id: string) {
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');
 
+  const user = await getUser();
   const supabase = await createClient();
   const { error } = await supabase.from('activities').delete().eq('id', id);
 
@@ -197,6 +218,12 @@ export async function deleteActivity(id: string) {
   revalidatePath('/admin/activities');
   revalidatePath('/activities');
   revalidatePath('/');
+  await logAdminAction(
+    user?.id ?? '',
+    ADMIN_ACTIONS.DELETED_ACTIVITY,
+    'activities',
+    id
+  );
   return { success: true };
 }
 

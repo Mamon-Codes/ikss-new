@@ -60,7 +60,7 @@ export function MobileMenu({ navLinks, isAuthenticated }: MobileMenuProps) {
 
       {/* Mobile Menu Panel */}
       {mobileOpen && (
-        <div className="bg-surface fixed inset-x-0 top-[61px] z-50 border-b border-border md:hidden">
+        <div className="bg-surface border-border fixed inset-x-0 top-[61px] z-50 border-b md:hidden">
           <div className="flex flex-col gap-1 px-4 py-4">
             {navLinks.map((link) => (
               <a

@@ -21,6 +21,7 @@ interface MembershipFormProps {
   membershipFee: number;
   currency: string;
   userEmail: string;
+  paymentNumbers?: Record<string, string> | null;
 }
 
 const STEPS = ['Personal Info', 'About You', 'Payment', 'Review & Submit'];
@@ -43,6 +44,7 @@ export function MembershipForm({
   membershipFee,
   currency,
   userEmail,
+  paymentNumbers,
 }: MembershipFormProps) {
   const router = useRouter();
   const [step, setStep] = useState(0);
@@ -396,6 +398,18 @@ export function MembershipForm({
                     })}
                   </div>
                 </div>
+
+                {/* Payment number for selected online method */}
+                {isOnline && paymentNumbers && paymentNumbers[paymentMethod] && (
+                  <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">
+                    <p className="font-semibold">
+                      Send {currency} {membershipFee} to this {paymentMethod} number:
+                    </p>
+                    <p className="mt-1 font-mono text-lg font-bold tracking-wide">
+                      {paymentNumbers[paymentMethod]}
+                    </p>
+                  </div>
+                )}
 
                 {/* Online payment fields */}
                 {isOnline && (

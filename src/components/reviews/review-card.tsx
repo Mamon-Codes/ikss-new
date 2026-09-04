@@ -22,8 +22,7 @@ export function ReviewCard({
   showStatus = false,
   status,
 }: ReviewCardProps) {
-  const reviewerName =
-    review.profile?.full_name || 'Anonymous Member';
+  const reviewerName = review.profile?.full_name || 'Anonymous Member';
   const avatarUrl = review.profile?.avatar_url || '';
   const initials = reviewerName
     .split(' ')
@@ -42,9 +41,7 @@ export function ReviewCard({
               <Star
                 key={i}
                 className={`h-4 w-4 ${
-                  i < review.rating!
-                    ? 'fill-accent text-accent'
-                    : 'text-border'
+                  i < review.rating! ? 'fill-accent text-accent' : 'text-border'
                 }`}
               />
             ))}
@@ -57,7 +54,7 @@ export function ReviewCard({
         </p>
 
         {/* Reviewer info */}
-        <div className="mt-5 flex items-center gap-3 border-t border-border pt-4">
+        <div className="border-border mt-5 flex items-center gap-3 border-t pt-4">
           <Avatar className="h-9 w-9">
             <AvatarImage src={avatarUrl} alt={reviewerName} />
             <AvatarFallback className="bg-primary-muted text-primary text-xs font-bold">
@@ -76,16 +73,18 @@ export function ReviewCard({
               })}
             </p>
           </div>
-          {showStatus && status && (
-            <StatusBadge status={status} />
-          )}
+          {showStatus && status && <StatusBadge status={status} />}
         </div>
       </CardContent>
     </Card>
   );
 }
 
-function StatusBadge({ status }: { status: 'PENDING' | 'APPROVED' | 'REJECTED' }) {
+function StatusBadge({
+  status,
+}: {
+  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+}) {
   const config = {
     PENDING: {
       label: 'Pending',

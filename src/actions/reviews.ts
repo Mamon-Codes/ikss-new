@@ -2,8 +2,13 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { getCurrentUserRole, getUser } from '@/lib/auth';
-import { createReviewSchema, moderateReviewSchema } from '@/lib/validations/review';
+import {
+  createReviewSchema,
+  moderateReviewSchema,
+} from '@/lib/validations/review';
 import { revalidatePath } from 'next/cache';
+import { logAdminAction } from '@/actions/audit';
+import { ADMIN_ACTIONS } from '@/lib/constants/admin-actions';
 import type { Review } from '@/types';
 
 // ─── Public: Get approved reviews ─────────────────────────────────────────────
@@ -37,9 +42,7 @@ export async function getApprovedReviews(): Promise<Review[]> {
 
 // ─── Public: Get approved reviews for homepage ────────────────────────────────
 
-export async function getPublicReviews(limit = 6): Promise<
-  Review[]
-> {
+export async function getPublicReviews(limit = 6): Promise<Review[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from('reviews')
@@ -92,7 +95,11 @@ export async function submitReview(
   const supabase = await createClient();
   const user = await getUser();
 
-  if (!user) return { success: false, error: 'You must be signed in to submit a review.' };
+  if (!user)
+    return {
+      success: false,
+      error: 'You must be signed in to submit a review.',
+    };
 
   // Parse input
   const rawData =
@@ -286,6 +293,14 @@ export async function adminModerateReview(
   revalidatePath('/reviews');
   revalidatePath('/');
 
+  await logAdminAction(
+    user.id,
+    ADMIN_ACTIONS.MODERATED_REVIEW,
+    'reviews',
+    reviewId,
+    { status, moderation_note: moderationNote }
+  );
+
   return { success: true };
 }
 
@@ -304,10 +319,7 @@ export async function adminDeleteReview(reviewId: string) {
 
   if (profile?.role !== 'ADMIN') return { success: false, error: 'Forbidden' };
 
-  const { error } = await supabase
-    .from('reviews')
-    .delete()
-    .eq('id', reviewId);
+  const { error } = await supabase.from('reviews').delete().eq('id', reviewId);
 
   if (error) return { success: false, error: error.message };
 

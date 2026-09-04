@@ -1,5 +1,11 @@
 import { getMyApplication } from '@/actions/membership';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CreditCard, CheckCircle, Clock, XCircle } from 'lucide-react';
 import type { PaymentStatus } from '@/types';
@@ -58,7 +64,7 @@ export default async function PaymentsPage() {
               No Payment Found
             </h2>
             <p className="text-foreground-muted mt-2 text-sm">
-              You haven't submitted a payment yet. Apply for membership to
+              You haven&apos;t submitted a payment yet. Apply for membership to
               get started.
             </p>
           </CardContent>
@@ -73,7 +79,9 @@ export default async function PaymentsPage() {
                 <div>
                   <CardTitle>Payment Status</CardTitle>
                   <CardDescription>
-                    {paymentMethodLabel[payment.payment_method] ?? payment.payment_method} payment
+                    {paymentMethodLabel[payment.payment_method] ??
+                      payment.payment_method}{' '}
+                    payment
                   </CardDescription>
                 </div>
               </div>
@@ -109,7 +117,8 @@ export default async function PaymentsPage() {
                     Method
                   </dt>
                   <dd className="mt-0.5 text-sm text-gray-800">
-                    {paymentMethodLabel[payment.payment_method] ?? payment.payment_method}
+                    {paymentMethodLabel[payment.payment_method] ??
+                      payment.payment_method}
                   </dd>
                 </div>
                 {payment.transaction_id && (
@@ -165,16 +174,21 @@ export default async function PaymentsPage() {
                 {payment.verified_at && (
                   <div>
                     <dt className="text-xs font-medium tracking-wide text-gray-500 uppercase">
-                      {payment.status === 'VERIFIED' ? 'Verified At' : 'Rejected At'}
+                      {payment.status === 'VERIFIED'
+                        ? 'Verified At'
+                        : 'Rejected At'}
                     </dt>
                     <dd className="mt-0.5 text-sm text-gray-800">
-                      {new Date(payment.verified_at).toLocaleDateString('en-BD', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
+                      {new Date(payment.verified_at).toLocaleDateString(
+                        'en-BD',
+                        {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        }
+                      )}
                     </dd>
                   </div>
                 )}

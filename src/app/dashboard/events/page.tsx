@@ -1,6 +1,12 @@
 import Link from 'next/link';
 import { getUpcomingEvents } from '@/actions/events';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Calendar, MapPin, Clock, ArrowRight } from 'lucide-react';
 
 export default async function DashboardEventsPage() {
@@ -49,23 +55,29 @@ export default async function DashboardEventsPage() {
                     <div className="bg-primary-muted text-primary flex h-12 w-12 flex-shrink-0 flex-col items-center justify-center rounded-lg text-center">
                       <span className="text-xs font-bold">
                         {event.start_at
-                          ? new Date(event.start_at).toLocaleDateString('en-BD', {
-                              month: 'short',
-                            })
+                          ? new Date(event.start_at).toLocaleDateString(
+                              'en-BD',
+                              {
+                                month: 'short',
+                              }
+                            )
                           : 'TBA'}
                       </span>
-                      <span className="text-sm font-bold leading-none">
+                      <span className="text-sm leading-none font-bold">
                         {event.start_at
-                          ? new Date(event.start_at).toLocaleDateString('en-BD', {
-                              day: 'numeric',
-                            })
+                          ? new Date(event.start_at).toLocaleDateString(
+                              'en-BD',
+                              {
+                                day: 'numeric',
+                              }
+                            )
                           : ''}
                       </span>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                  <div className="text-muted-foreground flex flex-wrap items-center gap-4 text-sm">
                     {event.start_at && (
                       <span className="flex items-center gap-1">
                         <Clock className="h-3.5 w-3.5" />
@@ -82,7 +94,7 @@ export default async function DashboardEventsPage() {
                         {event.location}
                       </span>
                     )}
-                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                    <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs font-medium">
                       {event.event_type}
                     </span>
                   </div>

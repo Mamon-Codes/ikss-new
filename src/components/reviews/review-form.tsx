@@ -5,7 +5,13 @@ import { useRouter } from 'next/navigation';
 import { Star, Send, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { submitReview } from '@/actions/reviews';
 
 export function ReviewForm() {
@@ -55,10 +61,10 @@ export function ReviewForm() {
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
               <Send className="h-5 w-5 text-green-600" />
             </div>
-            <h3 className="text-green-800 text-lg font-semibold">
+            <h3 className="text-lg font-semibold text-green-800">
               Review Submitted!
             </h3>
-            <p className="text-green-700 mt-1 text-sm">
+            <p className="mt-1 text-sm text-green-700">
               Your review is pending moderation and will appear publicly once
               approved by an admin.
             </p>
@@ -103,7 +109,9 @@ export function ReviewForm() {
                   <button
                     key={i}
                     type="button"
-                    onClick={() => setRating(rating === starValue ? null : starValue)}
+                    onClick={() =>
+                      setRating(rating === starValue ? null : starValue)
+                    }
                     onMouseEnter={() => setHoverRating(starValue)}
                     onMouseLeave={() => setHoverRating(null)}
                     className="transition-transform hover:scale-110"

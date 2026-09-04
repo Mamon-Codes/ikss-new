@@ -8,7 +8,10 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { getUser, getCurrentUserRole, getUserProfile } from '@/lib/auth';
-import { getUserApplicationStatus, getMyApplication } from '@/actions/membership';
+import {
+  getUserApplicationStatus,
+  getMyApplication,
+} from '@/actions/membership';
 import { getMyReviews } from '@/actions/reviews';
 import { getUpcomingEvents } from '@/actions/events';
 import {
@@ -54,20 +57,27 @@ export default async function DashboardPage() {
   const user = await getUser();
   const role = await getCurrentUserRole();
   const profile = await getUserProfile();
-  const userName = profile?.full_name || user?.user_metadata?.full_name || 'User';
+  const userName =
+    profile?.full_name || user?.user_metadata?.full_name || 'User';
 
   // Fetch all data in parallel
-  const [{ data: membershipStatus }, { data: application }, { data: reviews }, upcomingEvents] =
-    await Promise.all([
-      getUserApplicationStatus(),
-      getMyApplication(),
-      getMyReviews(),
-      getUpcomingEvents(3).catch(() => []),
-    ]);
+  const [
+    { data: membershipStatus },
+    { data: application },
+    { data: reviews },
+    upcomingEvents,
+  ] = await Promise.all([
+    getUserApplicationStatus(),
+    getMyApplication(),
+    getMyReviews(),
+    getUpcomingEvents(3).catch(() => []),
+  ]);
 
   const isMember = membershipStatus?.isMember ?? false;
   const hasApplication = (membershipStatus?.applications?.length ?? 0) > 0;
-  const currentApplication = hasApplication ? membershipStatus?.applications[0] : null;
+  const currentApplication = hasApplication
+    ? membershipStatus?.applications[0]
+    : null;
   const payment = application?.payment
     ? Array.isArray(application.payment)
       ? application.payment[0]
@@ -82,7 +92,7 @@ export default async function DashboardPage() {
           Welcome back, {userName}
         </h1>
         <p className="text-muted-foreground mt-1 text-sm">
-          Here's an overview of your IKSS account.
+          Here&apos;s an overview of your IKSS account.
         </p>
       </div>
 
@@ -92,9 +102,7 @@ export default async function DashboardPage() {
         <Link href="/dashboard/membership">
           <Card className="transition-shadow hover:shadow-md">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">
-                Membership
-              </CardTitle>
+              <CardTitle className="text-sm font-medium">Membership</CardTitle>
               <FileText className="text-muted-foreground h-4 w-4" />
             </CardHeader>
             <CardContent>
@@ -110,7 +118,11 @@ export default async function DashboardPage() {
                   <>
                     {statusIcon[currentApplication.status as ApplicationStatus]}
                     <span className="text-sm font-medium">
-                      {statusLabel[currentApplication.status as ApplicationStatus]}
+                      {
+                        statusLabel[
+                          currentApplication.status as ApplicationStatus
+                        ]
+                      }
                     </span>
                   </>
                 ) : (
@@ -127,9 +139,7 @@ export default async function DashboardPage() {
         <Link href="/dashboard/payments">
           <Card className="transition-shadow hover:shadow-md">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">
-                Payment
-              </CardTitle>
+              <CardTitle className="text-sm font-medium">Payment</CardTitle>
               <CreditCard className="text-muted-foreground h-4 w-4" />
             </CardHeader>
             <CardContent>
@@ -170,9 +180,7 @@ export default async function DashboardPage() {
               <Calendar className="text-muted-foreground h-4 w-4" />
             </CardHeader>
             <CardContent>
-              <span className="text-lg font-bold">
-                {upcomingEvents.length}
-              </span>
+              <span className="text-lg font-bold">{upcomingEvents.length}</span>
               <span className="text-muted-foreground ml-1 text-sm">
                 {upcomingEvents.length === 1 ? 'event' : 'events'}
               </span>
@@ -184,15 +192,11 @@ export default async function DashboardPage() {
         <Link href="/dashboard/reviews">
           <Card className="transition-shadow hover:shadow-md">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">
-                My Reviews
-              </CardTitle>
+              <CardTitle className="text-sm font-medium">My Reviews</CardTitle>
               <MessageSquare className="text-muted-foreground h-4 w-4" />
             </CardHeader>
             <CardContent>
-              <span className="text-lg font-bold">
-                {reviews?.length ?? 0}
-              </span>
+              <span className="text-lg font-bold">{reviews?.length ?? 0}</span>
               <span className="text-muted-foreground ml-1 text-sm">
                 {reviews?.length === 1 ? 'review' : 'reviews'}
               </span>
@@ -216,13 +220,11 @@ export default async function DashboardPage() {
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div>
                 <p className="text-muted-foreground text-xs">Name</p>
-                <p className="font-medium">
-                  {profile?.full_name || 'Not set'}
-                </p>
+                <p className="font-medium">{profile?.full_name || 'Not set'}</p>
               </div>
               <div>
                 <p className="text-muted-foreground text-xs">Email</p>
-                <p className="font-medium truncate">
+                <p className="truncate font-medium">
                   {profile?.email || user?.email || 'Not set'}
                 </p>
               </div>
@@ -271,7 +273,11 @@ export default async function DashboardPage() {
                 <div className="flex items-center gap-2">
                   {statusIcon[currentApplication!.status as ApplicationStatus]}
                   <span className="font-medium">
-                    {statusLabel[currentApplication!.status as ApplicationStatus]}
+                    {
+                      statusLabel[
+                        currentApplication!.status as ApplicationStatus
+                      ]
+                    }
                   </span>
                 </div>
 
@@ -303,9 +309,7 @@ export default async function DashboardPage() {
                       <div key={step} className="flex flex-1 items-center">
                         <div
                           className={`h-2 flex-1 rounded-full ${
-                            isCompleted
-                              ? 'bg-green-500'
-                              : 'bg-gray-200'
+                            isCompleted ? 'bg-green-500' : 'bg-gray-200'
                           } ${isCurrent ? 'ring-2 ring-green-300' : ''}`}
                         />
                       </div>
@@ -323,7 +327,7 @@ export default async function DashboardPage() {
             ) : (
               <div className="space-y-3">
                 <p className="text-muted-foreground text-sm">
-                  You haven't applied for membership yet.
+                  You haven&apos;t applied for membership yet.
                 </p>
                 <Link
                   href="/join"
@@ -447,7 +451,7 @@ export default async function DashboardPage() {
             ) : (
               <div className="space-y-3">
                 <p className="text-muted-foreground text-sm">
-                  You haven't submitted any reviews yet.
+                  You haven&apos;t submitted any reviews yet.
                 </p>
                 <Link
                   href="/dashboard/reviews"

@@ -1,9 +1,23 @@
 import Link from 'next/link';
 import { getMyApplication } from '@/actions/membership';
 import { getUserApplicationStatus } from '@/actions/membership';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle, Clock, XCircle, CreditCard, FileText, ArrowRight, File } from 'lucide-react';
+import {
+  CheckCircle,
+  Clock,
+  XCircle,
+  CreditCard,
+  FileText,
+  ArrowRight,
+  File,
+} from 'lucide-react';
 import type { ApplicationStatus, PaymentStatus } from '@/types';
 
 const statusConfig: Record<
@@ -26,7 +40,8 @@ const statusConfig: Record<
     label: 'Payment Verified',
     color: 'bg-teal-100 text-teal-800',
     icon: <CheckCircle className="h-5 w-5 text-teal-600" />,
-    description: 'Your payment has been verified. Your application is under review.',
+    description:
+      'Your payment has been verified. Your application is under review.',
   },
   UNDER_REVIEW: {
     label: 'Under Review',
@@ -68,10 +83,9 @@ const paymentStatusLabel: Record<PaymentStatus, string> = {
 };
 
 export default async function MembershipPage() {
-  const [{ data: application }, { data: membershipStatus }] = await Promise.all([
-    getMyApplication(),
-    getUserApplicationStatus(),
-  ]);
+  const [{ data: application }, { data: membershipStatus }] = await Promise.all(
+    [getMyApplication(), getUserApplicationStatus()]
+  );
 
   const isMember = membershipStatus?.isMember ?? false;
 
@@ -92,7 +106,7 @@ export default async function MembershipPage() {
               No Application Yet
             </h2>
             <p className="text-foreground-muted mt-2 text-sm">
-              You haven't submitted a membership application yet.
+              You haven&apos;t submitted a membership application yet.
             </p>
             <Link
               href="/join"
@@ -167,7 +181,10 @@ export default async function MembershipPage() {
               {[
                 { label: 'Full Name', value: application.full_name },
                 { label: 'Department', value: application.department },
-                { label: 'Registration No.', value: application.registration_number },
+                {
+                  label: 'Registration No.',
+                  value: application.registration_number,
+                },
                 { label: 'Phone', value: application.phone },
                 { label: 'Email', value: application.email },
               ].map(({ label, value }) => (
@@ -204,7 +221,8 @@ export default async function MembershipPage() {
                   Method
                 </dt>
                 <dd className="mt-0.5 text-sm text-gray-800">
-                  {paymentMethodLabel[payment.payment_method] ?? payment.payment_method}
+                  {paymentMethodLabel[payment.payment_method] ??
+                    payment.payment_method}
                 </dd>
               </div>
               <div>
@@ -212,7 +230,8 @@ export default async function MembershipPage() {
                   Payment Status
                 </dt>
                 <dd className="mt-0.5 text-sm text-gray-800">
-                  {paymentStatusLabel[payment.status as PaymentStatus] ?? payment.status}
+                  {paymentStatusLabel[payment.status as PaymentStatus] ??
+                    payment.status}
                 </dd>
               </div>
               {payment.transaction_id && (
@@ -242,5 +261,3 @@ export default async function MembershipPage() {
     </div>
   );
 }
-
-

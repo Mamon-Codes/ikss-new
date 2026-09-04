@@ -5,6 +5,8 @@ import { getCurrentUserRole, getUser } from '@/lib/auth';
 import { slugify } from '@/lib/utils';
 import { eventFormSchema } from '@/lib/validations/event';
 import { revalidatePath } from 'next/cache';
+import { logAdminAction } from '@/actions/audit';
+import { ADMIN_ACTIONS } from '@/lib/constants/admin-actions';
 import type { Event, EventMaterial, EventType } from '@/types';
 
 type EventFilters = {
@@ -177,20 +179,24 @@ export async function createEvent(formData: FormData) {
   const slug = await generateUniqueSlug(parsed.data.title);
 
   const supabase = await createClient();
-  const { error } = await supabase.from('events').insert({
-    title: parsed.data.title,
-    slug,
-    description: parsed.data.description,
-    event_type: parsed.data.event_type,
-    cover_image: parsed.data.cover_image || null,
-    location: parsed.data.location || null,
-    start_at: parsed.data.start_at || null,
-    end_at: parsed.data.end_at || null,
-    registration_required: parsed.data.registration_required,
-    registration_url: parsed.data.registration_url || null,
-    published: parsed.data.published,
-    created_by: user?.id || null,
-  });
+  const { data, error } = await supabase
+    .from('events')
+    .insert({
+      title: parsed.data.title,
+      slug,
+      description: parsed.data.description,
+      event_type: parsed.data.event_type,
+      cover_image: parsed.data.cover_image || null,
+      location: parsed.data.location || null,
+      start_at: parsed.data.start_at || null,
+      end_at: parsed.data.end_at || null,
+      registration_required: parsed.data.registration_required,
+      registration_url: parsed.data.registration_url || null,
+      published: parsed.data.published,
+      created_by: user?.id || null,
+    })
+    .select('id')
+    .single();
 
   if (error) {
     return { error: error.message };
@@ -199,6 +205,12 @@ export async function createEvent(formData: FormData) {
   revalidatePath('/admin/events');
   revalidatePath('/events');
   revalidatePath('/');
+  await logAdminAction(
+    user?.id ?? '',
+    ADMIN_ACTIONS.CREATED_EVENT,
+    'events',
+    data?.id
+  );
   return { success: true };
 }
 
@@ -255,6 +267,12 @@ export async function updateEvent(id: string, formData: FormData) {
   revalidatePath('/events');
   revalidatePath(`/events/${slug}`);
   revalidatePath('/');
+  await logAdminAction(
+    user?.id ?? '',
+    ADMIN_ACTIONS.UPDATED_EVENT,
+    'events',
+    id
+  );
   return { success: true };
 }
 
@@ -262,6 +280,7 @@ export async function deleteEvent(id: string) {
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');
 
+  const user = await getUser();
   const supabase = await createClient();
   const { error } = await supabase.from('events').delete().eq('id', id);
 
@@ -272,6 +291,12 @@ export async function deleteEvent(id: string) {
   revalidatePath('/admin/events');
   revalidatePath('/events');
   revalidatePath('/');
+  await logAdminAction(
+    user?.id ?? '',
+    ADMIN_ACTIONS.DELETED_EVENT,
+    'events',
+    id
+  );
   return { success: true };
 }
 

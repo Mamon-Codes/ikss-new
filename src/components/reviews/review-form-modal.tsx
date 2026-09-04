@@ -100,10 +100,10 @@ export function ReviewFormModal({
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
               <Send className="h-5 w-5 text-green-600" />
             </div>
-            <h3 className="text-green-800 text-lg font-semibold">
+            <h3 className="text-lg font-semibold text-green-800">
               Review Submitted!
             </h3>
-            <p className="text-green-700 mt-1 text-sm">
+            <p className="mt-1 text-sm text-green-700">
               Your review is pending moderation.
             </p>
           </div>

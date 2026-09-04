@@ -30,6 +30,7 @@ export default async function JoinPage() {
   const { data: settings } = await getMembershipSettings();
   const membershipFee = settings?.membership_fee ?? 100;
   const currency = settings?.currency ?? 'BDT';
+  const paymentNumbers = settings?.payment_numbers ?? null;
 
   // If user already applied, redirect to homepage (they can access dashboard via avatar)
   if (existingApplication) {
@@ -66,6 +67,7 @@ export default async function JoinPage() {
           membershipFee={membershipFee}
           currency={currency}
           userEmail={user.email ?? ''}
+          paymentNumbers={paymentNumbers}
         />
       </div>
     </main>

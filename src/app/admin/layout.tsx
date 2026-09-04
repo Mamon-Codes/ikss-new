@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import { ExternalLink } from 'lucide-react';
 import { getUser, getCurrentUserRole } from '@/lib/auth';
 import { UserNav } from '@/components/common/user-nav';
+import { AdminSidebar } from '@/components/admin/admin-sidebar';
 import { redirect } from 'next/navigation';
 
 export default async function AdminLayout({
@@ -26,50 +28,18 @@ export default async function AdminLayout({
           <h1 className="text-xl font-bold tracking-tight">IKSS Admin Panel</h1>
         </div>
         <div className="flex items-center gap-4">
+          <Link
+            href="/"
+            className="text-primary-foreground/80 hover:text-primary-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
+          >
+            <ExternalLink className="h-4 w-4" />
+            View Site
+          </Link>
           <UserNav user={user} role={role} />
         </div>
       </header>
       <div className="flex flex-1">
-        <aside className="bg-muted/40 hidden w-64 flex-col border-r md:flex">
-          <nav className="grid gap-2 p-4 text-sm font-medium">
-            <Link
-              href="/admin"
-              className="text-primary bg-primary/10 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
-            >
-              Dashboard
-            </Link>
-            <Link
-              href="/admin/activities"
-              className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
-            >
-              Activities
-            </Link>
-            <Link
-              href="/admin/events"
-              className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
-            >
-              Events
-            </Link>
-            <Link
-              href="/admin/membership"
-              className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
-            >
-              Membership
-            </Link>
-            <Link
-              href="/admin/reviews"
-              className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
-            >
-              Reviews
-            </Link>
-            <Link
-              href="/admin/users"
-              className="text-muted-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-3 rounded-lg px-3 py-2 transition-all"
-            >
-              Users
-            </Link>
-          </nav>
-        </aside>
+        <AdminSidebar />
         <main className="flex-1 p-6">{children}</main>
       </div>
     </div>

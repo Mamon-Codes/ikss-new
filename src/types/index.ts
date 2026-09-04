@@ -127,6 +127,7 @@ export interface MembershipSettings {
   membership_fee: number;
   currency: string;
   is_active: boolean;
+  payment_numbers: Record<string, string> | null;
   updated_by: string | null;
   updated_at: string;
 }

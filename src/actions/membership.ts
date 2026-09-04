@@ -4,6 +4,8 @@ import { createClient } from '@/lib/supabase/server';
 import { fullApplicationSchema } from '@/lib/validations/membership';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { logAdminAction } from '@/actions/audit';
+import { ADMIN_ACTIONS } from '@/lib/constants/admin-actions';
 
 // ─── Helper ──────────────────────────────────────────────────────────────────
 
@@ -337,6 +339,14 @@ export async function adminVerifyPayment(paymentId: string) {
   revalidatePath('/admin/membership');
   revalidatePath(`/admin/membership/${payment.application_id}`);
 
+  await logAdminAction(
+    user.id,
+    ADMIN_ACTIONS.VERIFIED_PAYMENT,
+    'membership_payments',
+    paymentId,
+    { application_id: payment.application_id }
+  );
+
   return { success: true };
 }
 
@@ -391,6 +401,17 @@ export async function adminRejectPayment(
 
   revalidatePath('/admin/membership');
   revalidatePath(`/admin/membership/${payment.application_id}`);
+
+  await logAdminAction(
+    user.id,
+    ADMIN_ACTIONS.REJECTED_PAYMENT,
+    'membership_payments',
+    paymentId,
+    {
+      application_id: payment.application_id,
+      rejection_reason: rejectionReason,
+    }
+  );
 
   return { success: true };
 }
@@ -471,6 +492,14 @@ export async function adminApproveApplication(
   revalidatePath(`/admin/membership/${applicationId}`);
   revalidatePath('/dashboard');
 
+  await logAdminAction(
+    user.id,
+    ADMIN_ACTIONS.APPROVED_APPLICATION,
+    'membership_applications',
+    applicationId,
+    { member_created: true }
+  );
+
   return { success: true };
 }
 
@@ -510,6 +539,14 @@ export async function adminRejectApplication(
 
   revalidatePath('/admin/membership');
   revalidatePath(`/admin/membership/${applicationId}`);
+
+  await logAdminAction(
+    user.id,
+    ADMIN_ACTIONS.REJECTED_APPLICATION,
+    'membership_applications',
+    applicationId,
+    { admin_note: adminNote }
+  );
 
   return { success: true };
 }
