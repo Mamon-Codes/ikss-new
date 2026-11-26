@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { getUser } from '@/lib/auth';
+import { LogoLink } from './logo-link';
 import { UserNav } from './user-nav';
 import { MobileMenu } from './mobile-menu';
 
@@ -19,23 +19,7 @@ export async function Navbar() {
     <header className="border-border bg-surface/90 sticky top-0 z-50 border-b backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3">
-          <Image
-            src="/branding/logo.png"
-            alt="IKSS Logo"
-            width={40}
-            height={40}
-            className="h-10 w-10 rounded-full"
-            loading="eager"
-            priority
-          />
-          <div className="flex flex-col">
-            <span className="font-display text-foreground text-lg leading-tight font-semibold">
-              IKSS
-            </span>
-            <span className="text-foreground-muted text-xs">of SUST</span>
-          </div>
-        </Link>
+        <LogoLink />
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-1 md:flex">

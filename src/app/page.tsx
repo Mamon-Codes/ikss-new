@@ -277,7 +277,7 @@ function VisionGoalsSection() {
     },
     {
       icon: '🤝',
-      title: 'Build Brotherhood & Sisterhood',
+      title: 'Build Brotherhood & Community',
       desc: 'Creating a genuine community where Muslim students support, inspire, and grow alongside each other.',
     },
     {
