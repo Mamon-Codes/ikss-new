@@ -347,6 +347,11 @@ export async function getAdminMembers(filters?: {
 }
 
 export async function adminSuspendMember(memberId: string) {
+  const parsed = z.string().uuid('Invalid member id').safeParse(memberId);
+  if (!parsed.success) {
+    return { success: false, error: 'Invalid member id' };
+  }
+
   let admin;
   try {
     admin = await requireAdmin();
@@ -376,6 +381,11 @@ export async function adminSuspendMember(memberId: string) {
 }
 
 export async function adminRestoreMember(memberId: string) {
+  const parsed = z.string().uuid('Invalid member id').safeParse(memberId);
+  if (!parsed.success) {
+    return { success: false, error: 'Invalid member id' };
+  }
+
   let admin;
   try {
     admin = await requireAdmin();

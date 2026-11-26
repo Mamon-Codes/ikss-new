@@ -26,6 +26,8 @@ export async function Navbar() {
             width={40}
             height={40}
             className="h-10 w-10 rounded-full"
+            loading="eager"
+            priority
           />
           <div className="flex flex-col">
             <span className="font-display text-foreground text-lg leading-tight font-semibold">

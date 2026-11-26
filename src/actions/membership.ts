@@ -6,6 +6,7 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { logAdminAction } from '@/actions/audit';
 import { ADMIN_ACTIONS } from '@/lib/constants/admin-actions';
+import { consume, RATE_LIMITS } from '@/lib/rate-limit';
 
 // ─── Helper ──────────────────────────────────────────────────────────────────
 
@@ -109,6 +110,18 @@ export async function submitMembershipApplication(
 
   if (!user)
     return { success: false, error: 'You must be signed in to apply.' };
+
+  // Rate limit
+  const rl = consume(
+    `submit-membership:${user.id}`,
+    RATE_LIMITS.membershipSubmit
+  );
+  if (!rl.allowed) {
+    return {
+      success: false,
+      error: `Too many submissions. Try again in ${Math.ceil(rl.retryMs / 1000)}s.`,
+    };
+  }
 
   // Validate
   const parsed = fullApplicationSchema.safeParse(formData);

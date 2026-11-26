@@ -4,6 +4,7 @@ import { useState, useTransition, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { motion } from 'framer-motion';
 import { CheckCircle, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,6 +17,7 @@ import {
   type FullApplicationData,
 } from '@/lib/validations/membership';
 import type { PaymentMethod } from '@/types';
+import { fadeInUp } from '@/lib/motion';
 
 interface MembershipFormProps {
   membershipFee: number;
@@ -127,32 +129,43 @@ export function MembershipForm({
   // ─── Success screen ───────────────────────────────────────────────────────
   if (submitResult?.success) {
     return (
-      <Card className="border-0 shadow-xl">
-        <CardContent className="flex flex-col items-center gap-6 py-16 text-center">
-          <CheckCircle className="h-16 w-16 text-green-500" />
-          <div>
-            <h2 className="text-2xl font-bold text-gray-900">
-              Application Submitted!
-            </h2>
-            <p className="mt-2 text-gray-600">
-              Your application and payment details have been received. Our team
-              will review everything and get back to you soon.
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={fadeInUp}
+        className="flex flex-col items-center gap-6 py-16 text-center"
+      >
+        <Card className="w-full max-w-md border-0 shadow-xl">
+          <CardContent className="flex flex-col items-center gap-6 py-12 text-center">
+            <div
+              className={`flex h-16 w-16 items-center justify-center rounded-full ${'bg-status-verified-bg text-status-verified'}`}
+            >
+              <CheckCircle className="h-8 w-8" />
+            </div>
+            <div>
+              <h2 className="text-foreground text-2xl font-bold">
+                Application Submitted!
+              </h2>
+              <p className="text-foreground-muted mt-2">
+                Your application and payment details have been received. Our
+                team will review everything and get back to you soon.
+              </p>
+            </div>
+            <div className="bg-status-verified-bg rounded-xl px-8 py-4">
+              <p className="text-foreground-muted text-sm">Your Reference ID</p>
+              <p className="text-status-verified mt-1 font-mono text-2xl font-bold">
+                {submitResult.reference_id}
+              </p>
+              <p className="text-foreground-muted mt-1 text-xs">
+                Save this for future reference
+              </p>
+            </div>
+            <p className="text-foreground-muted text-sm">
+              Redirecting to homepage in a few seconds...
             </p>
-          </div>
-          <div className="rounded-xl bg-green-50 px-8 py-4">
-            <p className="text-sm text-gray-500">Your Reference ID</p>
-            <p className="mt-1 font-mono text-2xl font-bold text-green-700">
-              {submitResult.reference_id}
-            </p>
-            <p className="mt-1 text-xs text-gray-400">
-              Save this for future reference
-            </p>
-          </div>
-          <p className="text-sm text-gray-500">
-            Redirecting to homepage in a few seconds...
-          </p>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      </motion.div>
     );
   }
 
@@ -167,17 +180,21 @@ export function MembershipForm({
             <div
               className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold transition-colors ${
                 idx < step
-                  ? 'bg-green-600 text-white'
+                  ? 'bg-primary text-foreground-on-primary'
                   : idx === step
-                    ? 'bg-green-700 text-white ring-4 ring-green-200'
-                    : 'bg-gray-200 text-gray-500'
+                    ? 'bg-primary text-foreground-on-primary ring-primary/20 ring-4'
+                    : 'bg-surface-muted text-foreground-muted'
               }`}
             >
-              {idx < step ? <CheckCircle className="h-5 w-5" /> : idx + 1}
+              {idx < step ? (
+                <CheckCircle className="text-foreground-on-primary h-5 w-5" />
+              ) : (
+                idx + 1
+              )}
             </div>
             <span
               className={`mt-1.5 hidden text-xs font-medium sm:block ${
-                idx === step ? 'text-green-700' : 'text-gray-400'
+                idx === step ? 'text-primary' : 'text-foreground-muted'
               }`}
             >
               {label}
@@ -186,7 +203,7 @@ export function MembershipForm({
             {idx < STEPS.length - 1 && (
               <div
                 className={`absolute mt-4 h-px w-full max-w-[120px] ${
-                  idx < step ? 'bg-green-500' : 'bg-gray-200'
+                  idx < step ? 'bg-primary' : 'bg-border'
                 }`}
                 style={{
                   position: 'relative',
@@ -207,7 +224,7 @@ export function MembershipForm({
             {/* ── Step 0: Personal Info ─────────────────────────────────── */}
             {step === 0 && (
               <div className="space-y-5">
-                <h2 className="text-lg font-semibold text-gray-800">
+                <h2 className="text-foreground text-lg font-semibold">
                   Personal Information
                 </h2>
 
@@ -218,10 +235,12 @@ export function MembershipForm({
                       id="full_name"
                       placeholder="Your full name"
                       {...register('full_name')}
-                      className={errors.full_name ? 'border-red-400' : ''}
+                      className={
+                        errors.full_name ? 'border-status-rejected' : ''
+                      }
                     />
                     {errors.full_name && (
-                      <p className="text-xs text-red-500">
+                      <p className="text-status-rejected text-xs">
                         {errors.full_name.message}
                       </p>
                     )}
@@ -233,10 +252,12 @@ export function MembershipForm({
                       id="department"
                       placeholder="e.g., Computer Science"
                       {...register('department')}
-                      className={errors.department ? 'border-red-400' : ''}
+                      className={
+                        errors.department ? 'border-status-rejected' : ''
+                      }
                     />
                     {errors.department && (
-                      <p className="text-xs text-red-500">
+                      <p className="text-status-rejected text-xs">
                         {errors.department.message}
                       </p>
                     )}
@@ -251,11 +272,13 @@ export function MembershipForm({
                       placeholder="Your university roll/registration"
                       {...register('registration_number')}
                       className={
-                        errors.registration_number ? 'border-red-400' : ''
+                        errors.registration_number
+                          ? 'border-status-rejected'
+                          : ''
                       }
                     />
                     {errors.registration_number && (
-                      <p className="text-xs text-red-500">
+                      <p className="text-status-rejected text-xs">
                         {errors.registration_number.message}
                       </p>
                     )}
@@ -268,10 +291,10 @@ export function MembershipForm({
                       type="tel"
                       placeholder="01XXXXXXXXX"
                       {...register('phone')}
-                      className={errors.phone ? 'border-red-400' : ''}
+                      className={errors.phone ? 'border-status-rejected' : ''}
                     />
                     {errors.phone && (
-                      <p className="text-xs text-red-500">
+                      <p className="text-status-rejected text-xs">
                         {errors.phone.message}
                       </p>
                     )}
@@ -284,10 +307,10 @@ export function MembershipForm({
                       type="email"
                       placeholder="your@email.com"
                       {...register('email')}
-                      className={errors.email ? 'border-red-400' : ''}
+                      className={errors.email ? 'border-status-rejected' : ''}
                     />
                     {errors.email && (
-                      <p className="text-xs text-red-500">
+                      <p className="text-status-rejected text-xs">
                         {errors.email.message}
                       </p>
                     )}
@@ -299,7 +322,7 @@ export function MembershipForm({
             {/* ── Step 1: About You ─────────────────────────────────────── */}
             {step === 1 && (
               <div className="space-y-5">
-                <h2 className="text-lg font-semibold text-gray-800">
+                <h2 className="text-foreground text-lg font-semibold">
                   About You
                 </h2>
 
@@ -312,10 +335,10 @@ export function MembershipForm({
                     rows={5}
                     placeholder="Tell us your motivation for joining... (min 20 characters)"
                     {...register('why_join')}
-                    className={errors.why_join ? 'border-red-400' : ''}
+                    className={errors.why_join ? 'border-status-rejected' : ''}
                   />
                   {errors.why_join && (
-                    <p className="text-xs text-red-500">
+                    <p className="text-status-rejected text-xs">
                       {errors.why_join.message}
                     </p>
                   )}
@@ -324,7 +347,7 @@ export function MembershipForm({
                 <div className="space-y-2">
                   <Label htmlFor="skills">
                     Skills{' '}
-                    <span className="text-xs font-normal text-gray-400">
+                    <span className="text-foreground-muted text-xs font-normal">
                       (optional)
                     </span>
                   </Label>
@@ -339,7 +362,7 @@ export function MembershipForm({
                 <div className="space-y-2">
                   <Label htmlFor="learning_interests">
                     What would you like to learn?{' '}
-                    <span className="text-xs font-normal text-gray-400">
+                    <span className="text-foreground-muted text-xs font-normal">
                       (optional)
                     </span>
                   </Label>
@@ -357,10 +380,10 @@ export function MembershipForm({
             {step === 2 && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-lg font-semibold text-gray-800">
+                  <h2 className="text-foreground text-lg font-semibold">
                     Payment Details
                   </h2>
-                  <p className="mt-1 text-sm text-gray-500">
+                  <p className="text-foreground-muted mt-1 text-sm">
                     Membership fee:{' '}
                     <strong>
                       {currency} {membershipFee}
@@ -379,8 +402,8 @@ export function MembershipForm({
                           key={method.value}
                           className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 px-3 py-4 text-center transition-all ${
                             isSelected
-                              ? 'border-green-600 bg-green-50 text-green-800'
-                              : 'border-gray-200 bg-white text-gray-600 hover:border-green-300'
+                              ? 'border-primary bg-primary-muted text-primary'
+                              : 'border-border-strong bg-surface text-foreground-muted hover:border-primary/30'
                           }`}
                         >
                           <input
@@ -390,7 +413,7 @@ export function MembershipForm({
                             {...register('payment_method')}
                           />
                           <span className="text-2xl">{method.icon}</span>
-                          <span className="text-sm font-semibold">
+                          <span className="text-foreground text-sm font-semibold">
                             {method.label}
                           </span>
                         </label>
@@ -400,16 +423,19 @@ export function MembershipForm({
                 </div>
 
                 {/* Payment number for selected online method */}
-                {isOnline && paymentNumbers && paymentNumbers[paymentMethod] && (
-                  <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">
-                    <p className="font-semibold">
-                      Send {currency} {membershipFee} to this {paymentMethod} number:
-                    </p>
-                    <p className="mt-1 font-mono text-lg font-bold tracking-wide">
-                      {paymentNumbers[paymentMethod]}
-                    </p>
-                  </div>
-                )}
+                {isOnline &&
+                  paymentNumbers &&
+                  paymentNumbers[paymentMethod] && (
+                    <div className="border-status-info-bg bg-status-info-bg/20 text-status-info rounded-lg border p-4 text-sm">
+                      <p className="font-semibold">
+                        Send {currency} {membershipFee} to this {paymentMethod}{' '}
+                        number:
+                      </p>
+                      <p className="mt-1 font-mono text-lg font-bold tracking-wide">
+                        {paymentNumbers[paymentMethod]}
+                      </p>
+                    </div>
+                  )}
 
                 {/* Online payment fields */}
                 {isOnline && (
@@ -421,11 +447,11 @@ export function MembershipForm({
                         placeholder="e.g., 8N7A2K3B"
                         {...register('transaction_id')}
                         className={
-                          errors.transaction_id ? 'border-red-400' : ''
+                          errors.transaction_id ? 'border-status-rejected' : ''
                         }
                       />
                       {errors.transaction_id && (
-                        <p className="text-xs text-red-500">
+                        <p className="text-status-rejected text-xs">
                           {errors.transaction_id.message}
                         </p>
                       )}
@@ -440,10 +466,12 @@ export function MembershipForm({
                         type="tel"
                         placeholder="01XXXXXXXXX"
                         {...register('sender_phone')}
-                        className={errors.sender_phone ? 'border-red-400' : ''}
+                        className={
+                          errors.sender_phone ? 'border-status-rejected' : ''
+                        }
                       />
                       {errors.sender_phone && (
-                        <p className="text-xs text-red-500">
+                        <p className="text-status-rejected text-xs">
                           {errors.sender_phone.message}
                         </p>
                       )}
@@ -454,7 +482,7 @@ export function MembershipForm({
                 {/* Cash payment fields */}
                 {!isOnline && (
                   <div className="space-y-4">
-                    <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                    <div className="border-status-pending-bg bg-status-pending-bg/20 text-status-pending rounded-lg border p-4 text-sm">
                       Please pay in cash to an authorized IKSS representative
                       and fill in the details below.
                     </div>
@@ -468,11 +496,13 @@ export function MembershipForm({
                         placeholder="Name of the person who received the cash"
                         {...register('cash_received_by')}
                         className={
-                          errors.cash_received_by ? 'border-red-400' : ''
+                          errors.cash_received_by
+                            ? 'border-status-rejected'
+                            : ''
                         }
                       />
                       {errors.cash_received_by && (
-                        <p className="text-xs text-red-500">
+                        <p className="text-status-rejected text-xs">
                           {errors.cash_received_by.message}
                         </p>
                       )}
@@ -481,7 +511,7 @@ export function MembershipForm({
                     <div className="space-y-2">
                       <Label htmlFor="cash_note">
                         Note{' '}
-                        <span className="text-xs font-normal text-gray-400">
+                        <span className="text-foreground-muted text-xs font-normal">
                           (optional)
                         </span>
                       </Label>
@@ -500,16 +530,16 @@ export function MembershipForm({
             {/* ── Step 3: Review & Submit ───────────────────────────────── */}
             {step === 3 && (
               <div className="space-y-6">
-                <h2 className="text-lg font-semibold text-gray-800">
+                <h2 className="text-foreground text-lg font-semibold">
                   Review & Submit
                 </h2>
-                <p className="text-sm text-gray-500">
+                <p className="text-foreground-muted text-sm">
                   Please review your information before submitting.
                 </p>
 
                 {/* Personal info summary */}
-                <div className="rounded-xl border border-gray-100 bg-gray-50 p-5">
-                  <h3 className="mb-3 text-sm font-semibold tracking-wide text-gray-500 uppercase">
+                <div className="border-border bg-surface-muted rounded-xl border p-5">
+                  <h3 className="text-foreground-muted mb-3 text-sm font-semibold tracking-wide uppercase">
                     Personal Info
                   </h3>
                   <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
@@ -521,21 +551,21 @@ export function MembershipForm({
                       ['Email', formValues.email],
                     ].map(([k, v]) => (
                       <div key={k} className="flex gap-2">
-                        <dt className="min-w-[90px] font-medium text-gray-500">
+                        <dt className="text-foreground-muted min-w-[90px] font-medium">
                           {k}:
                         </dt>
-                        <dd className="text-gray-800">{v}</dd>
+                        <dd className="text-foreground">{v}</dd>
                       </div>
                     ))}
                   </dl>
                 </div>
 
                 {/* About you summary */}
-                <div className="rounded-xl border border-gray-100 bg-gray-50 p-5">
-                  <h3 className="mb-3 text-sm font-semibold tracking-wide text-gray-500 uppercase">
+                <div className="border-border bg-surface-muted rounded-xl border p-5">
+                  <h3 className="text-foreground-muted mb-3 text-sm font-semibold tracking-wide uppercase">
                     About You
                   </h3>
-                  <div className="space-y-2 text-sm text-gray-700">
+                  <div className="text-foreground space-y-2 text-sm">
                     <p>
                       <strong>Why join:</strong> {formValues.why_join || '—'}
                     </p>
@@ -554,8 +584,8 @@ export function MembershipForm({
                 </div>
 
                 {/* Payment summary */}
-                <div className="rounded-xl border border-gray-100 bg-gray-50 p-5">
-                  <h3 className="mb-3 text-sm font-semibold tracking-wide text-gray-500 uppercase">
+                <div className="border-border bg-surface-muted rounded-xl border p-5">
+                  <h3 className="text-foreground-muted mb-3 text-sm font-semibold tracking-wide uppercase">
                     Payment
                   </h3>
                   <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
@@ -579,17 +609,17 @@ export function MembershipForm({
                           ]),
                     ].map(([k, v]) => (
                       <div key={k} className="flex gap-2">
-                        <dt className="min-w-[90px] font-medium text-gray-500">
+                        <dt className="text-foreground-muted min-w-[90px] font-medium">
                           {k}:
                         </dt>
-                        <dd className="font-mono text-gray-800">{v}</dd>
+                        <dd className="text-foreground font-mono">{v}</dd>
                       </div>
                     ))}
                   </dl>
                 </div>
 
                 {serverError && (
-                  <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  <div className="border-status-rejected-bg bg-status-rejected-bg/20 text-status-rejected rounded-lg border px-4 py-3 text-sm">
                     {serverError}
                   </div>
                 )}
@@ -614,7 +644,7 @@ export function MembershipForm({
                   type="button"
                   onClick={goNext}
                   disabled={isPending}
-                  className="gap-1 bg-green-700 hover:bg-green-800"
+                  className="bg-primary hover:bg-primary-hover gap-1"
                 >
                   Next
                   <ChevronRight className="h-4 w-4" />
@@ -623,7 +653,7 @@ export function MembershipForm({
                 <Button
                   type="submit"
                   disabled={isPending}
-                  className="min-w-[140px] bg-green-700 hover:bg-green-800"
+                  className="bg-primary hover:bg-primary-hover min-w-[140px]"
                 >
                   {isPending ? (
                     <>
@@ -641,7 +671,7 @@ export function MembershipForm({
       </Card>
 
       {/* Step indicator */}
-      <p className="text-center text-xs text-gray-400">
+      <p className="text-foreground-muted text-center text-xs">
         Step {step + 1} of {STEPS.length}
       </p>
     </div>

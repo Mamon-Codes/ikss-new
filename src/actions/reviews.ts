@@ -10,6 +10,8 @@ import { revalidatePath } from 'next/cache';
 import { logAdminAction } from '@/actions/audit';
 import { ADMIN_ACTIONS } from '@/lib/constants/admin-actions';
 import type { Review } from '@/types';
+import { z } from 'zod';
+import { consume, RATE_LIMITS } from '@/lib/rate-limit';
 
 // ─── Public: Get approved reviews ─────────────────────────────────────────────
 
@@ -100,6 +102,15 @@ export async function submitReview(
       success: false,
       error: 'You must be signed in to submit a review.',
     };
+
+  // Rate limit
+  const rl = consume(`submit-review:${user.id}`, RATE_LIMITS.reviewSubmit);
+  if (!rl.allowed) {
+    return {
+      success: false,
+      error: `Too many submissions. Try again in ${Math.ceil(rl.retryMs / 1000)}s.`,
+    };
+  }
 
   // Parse input
   const rawData =
@@ -307,6 +318,11 @@ export async function adminModerateReview(
 // ─── Admin: Delete review ─────────────────────────────────────────────────────
 
 export async function adminDeleteReview(reviewId: string) {
+  const parsed = z.string().uuid('Invalid review id').safeParse(reviewId);
+  if (!parsed.success) {
+    return { success: false, error: 'Invalid review id' };
+  }
+
   const supabase = await createClient();
   const user = await getUser();
   if (!user) return { success: false, error: 'Not authenticated' };
@@ -326,6 +342,13 @@ export async function adminDeleteReview(reviewId: string) {
   revalidatePath('/admin/reviews');
   revalidatePath('/reviews');
   revalidatePath('/');
+
+  await logAdminAction(
+    user.id,
+    ADMIN_ACTIONS.DELETED_REVIEW,
+    'reviews',
+    reviewId
+  );
 
   return { success: true };
 }

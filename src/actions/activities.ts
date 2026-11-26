@@ -8,6 +8,7 @@ import { revalidatePath } from 'next/cache';
 import { logAdminAction } from '@/actions/audit';
 import { ADMIN_ACTIONS } from '@/lib/constants/admin-actions';
 import type { Activity } from '@/types';
+import { z } from 'zod';
 
 // ─── Public Queries ────────────────────────────────────────
 
@@ -204,6 +205,9 @@ export async function updateActivity(id: string, formData: FormData) {
 }
 
 export async function deleteActivity(id: string) {
+  const idParsed = z.string().uuid('Invalid activity id').safeParse(id);
+  if (!idParsed.success) return { error: 'Invalid activity id' };
+
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');
 
@@ -228,6 +232,11 @@ export async function deleteActivity(id: string) {
 }
 
 export async function toggleActivityPublished(id: string, published: boolean) {
+  const parsed = z
+    .object({ id: z.string().uuid(), published: z.boolean() })
+    .safeParse({ id, published });
+  if (!parsed.success) return { error: 'Invalid input' };
+
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');
 
@@ -244,18 +253,35 @@ export async function toggleActivityPublished(id: string, published: boolean) {
   revalidatePath('/admin/activities');
   revalidatePath('/activities');
   revalidatePath('/');
+
+  await logAdminAction(
+    (await getUser())?.id ?? '',
+    ADMIN_ACTIONS.TOGGLED_ACTIVITY_PUBLISHED,
+    'activities',
+    id,
+    { published }
+  );
   return { success: true };
 }
 
 export async function reorderActivities(
   orderedIds: { id: string; display_order: number }[]
 ) {
+  const schema = z.array(
+    z.object({
+      id: z.string().uuid(),
+      display_order: z.number().int().nonnegative(),
+    })
+  );
+  const parsed = schema.safeParse(orderedIds);
+  if (!parsed.success) return { error: 'Invalid input' };
+
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');
 
   const supabase = await createClient();
 
-  for (const item of orderedIds) {
+  for (const item of parsed.data) {
     const { error } = await supabase
       .from('activities')
       .update({ display_order: item.display_order })
@@ -269,5 +295,13 @@ export async function reorderActivities(
   revalidatePath('/admin/activities');
   revalidatePath('/activities');
   revalidatePath('/');
+
+  await logAdminAction(
+    (await getUser())?.id ?? '',
+    ADMIN_ACTIONS.REORDERED_ACTIVITIES,
+    'activities',
+    undefined,
+    { count: parsed.data.length }
+  );
   return { success: true };
 }

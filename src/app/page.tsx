@@ -3,6 +3,9 @@ import Image from 'next/image';
 import { Navbar } from '@/components/common/navbar';
 import { Footer } from '@/components/common/footer';
 import { QuranVerseClient } from '@/components/home/quran-verse-client';
+import { MotionSection } from '@/components/home/motion-section';
+import { MotionDiv } from '@/components/home/motion-div';
+import { Skeleton } from '@/components/ui/skeleton';
 import { getPublishedActivities } from '@/actions/activities';
 import { getUpcomingEvents } from '@/actions/events';
 import { getDailyQuranVerse } from '@/actions/quran';
@@ -22,11 +25,34 @@ import {
   ArrowRight,
   type LucideIcon,
 } from 'lucide-react';
+import {
+  fadeInUp,
+  staggerContainer,
+  staggerItem,
+  cardHover,
+} from '@/lib/motion';
+
+// ─── Skip to content (accessibility) ───────────────────────────────────────────
+function SkipLink() {
+  return (
+    <a
+      href="#main-content"
+      className="focus:bg-primary focus:text-foreground-on-primary sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:px-4 focus:py-2 focus:font-medium"
+    >
+      Skip to main content
+    </a>
+  );
+}
 
 // ─── Hero Section ──────────────────────────────────────────────────────────────
 function HeroSection() {
   return (
-    <section className="bg-background relative isolate overflow-hidden">
+    <MotionSection
+      className="bg-background relative isolate overflow-hidden"
+      initial="hidden"
+      animate="visible"
+      variants={fadeInUp}
+    >
       {/* Geometric background motif */}
       <div
         aria-hidden="true"
@@ -93,28 +119,39 @@ function HeroSection() {
           </div>
 
           {/* Stats row */}
-          <div className="border-border bg-surface mx-auto mt-16 grid max-w-lg grid-cols-3 gap-6 rounded-2xl border p-6 shadow-sm sm:max-w-xl sm:gap-8">
+          <MotionDiv
+            className="border-border bg-surface mx-auto mt-16 grid max-w-lg grid-cols-3 gap-6 rounded-2xl border p-6 shadow-sm sm:max-w-xl sm:gap-8"
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+          >
             {[
               { value: '20+', label: 'Years of Dawah' },
               { value: '1000+', label: 'Alumni Members' },
               { value: '50+', label: 'Annual Programs' },
             ].map((stat) => (
-              <div key={stat.label} className="text-center">
+              <MotionDiv
+                key={stat.label}
+                className="text-center"
+                initial="hidden"
+                animate="visible"
+                variants={staggerItem}
+              >
                 <p className="font-display text-primary text-2xl font-bold sm:text-3xl">
                   {stat.value}
                 </p>
                 <p className="text-foreground-muted mt-1 text-xs sm:text-sm">
                   {stat.label}
                 </p>
-              </div>
+              </MotionDiv>
             ))}
-          </div>
+          </MotionDiv>
         </div>
       </div>
 
       {/* Bottom border separator */}
       <div className="bg-border absolute right-0 bottom-0 left-0 h-px" />
-    </section>
+    </MotionSection>
   );
 }
 
@@ -129,7 +166,13 @@ function AboutSection() {
   ];
 
   return (
-    <section id="about" className="bg-surface-muted py-20 sm:py-24 lg:py-28">
+    <MotionSection
+      id="about"
+      className="bg-surface-muted py-20 sm:py-24 lg:py-28"
+      initial="hidden"
+      animate="visible"
+      variants={fadeInUp}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           {/* Left: text */}
@@ -151,8 +194,8 @@ function AboutSection() {
                 Bangladesh.
               </p>
               <p>
-                We believe that true education doesn&apos;t stop at textbooks.
-                IKSS provides a space where students can deepen their Islamic
+                We believe that true education does not stop at textbooks. IKSS
+                provides a space where students can deepen their Islamic
                 knowledge, strengthen their faith, and grow into purposeful
                 individuals — spiritually, academically, and socially.
               </p>
@@ -212,13 +255,15 @@ function AboutSection() {
                   width={48}
                   height={48}
                   className="h-12 w-12 rounded-full opacity-80"
+                  loading="eager"
+                  priority
                 />
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </MotionSection>
   );
 }
 
@@ -248,7 +293,12 @@ function VisionGoalsSection() {
   ];
 
   return (
-    <section className="bg-background py-20 sm:py-24 lg:py-28">
+    <MotionSection
+      className="bg-background py-20 sm:py-24 lg:py-28"
+      initial="hidden"
+      animate="visible"
+      variants={fadeInUp}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-accent mb-3 text-xs font-semibold tracking-widest uppercase">
@@ -264,10 +314,17 @@ function VisionGoalsSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <MotionDiv
+          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+        >
           {goals.map((goal) => (
-            <div
+            <MotionDiv
               key={goal.title}
+              whileHover={cardHover.hover}
+              whileTap={cardHover.rest}
               className="border-border bg-surface rounded-2xl border p-6 shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="mb-4 text-3xl">{goal.icon}</div>
@@ -277,11 +334,11 @@ function VisionGoalsSection() {
               <p className="text-foreground-muted text-sm leading-relaxed">
                 {goal.desc}
               </p>
-            </div>
+            </MotionDiv>
           ))}
-        </div>
+        </MotionDiv>
       </div>
-    </section>
+    </MotionSection>
   );
 }
 
@@ -327,9 +384,12 @@ function WhatWeDoSection() {
   ];
 
   return (
-    <section
+    <MotionSection
       id="activities"
       className="bg-surface-muted py-20 sm:py-24 lg:py-28"
+      initial="hidden"
+      animate="visible"
+      variants={fadeInUp}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
@@ -345,10 +405,17 @@ function WhatWeDoSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <MotionDiv
+          className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+        >
           {programs.map((p) => (
-            <div
+            <MotionDiv
               key={p.title}
+              whileHover={cardHover.hover}
+              whileTap={cardHover.rest}
               className="border-border bg-surface flex gap-4 rounded-2xl border p-6 shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="flex-shrink-0">
@@ -367,26 +434,35 @@ function WhatWeDoSection() {
                   {p.desc}
                 </p>
               </div>
-            </div>
+            </MotionDiv>
           ))}
-        </div>
+        </MotionDiv>
       </div>
-    </section>
+    </MotionSection>
   );
 }
 
 // ─── Events Section ────────────────────────────────────────────────────────
 async function EventsSection() {
   let events: Awaited<ReturnType<typeof getUpcomingEvents>> = [];
+  let isLoading = true;
 
   try {
     events = await getUpcomingEvents(3);
   } catch {
     events = [];
+  } finally {
+    isLoading = false;
   }
 
   return (
-    <section id="events" className="bg-background py-20 sm:py-24 lg:py-28">
+    <MotionSection
+      id="events"
+      className="bg-background py-20 sm:py-24 lg:py-28"
+      initial="hidden"
+      animate="visible"
+      variants={fadeInUp}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -405,30 +481,54 @@ async function EventsSection() {
           </Link>
         </div>
 
-        {events.length === 0 ? (
+        {isLoading ? (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((i) => (
+              <Skeleton key={i} variant="rect" className="h-48" />
+            ))}
+          </div>
+        ) : events.length === 0 ? (
           <div className="border-border bg-surface rounded-2xl border px-8 py-16 text-center">
             <p className="text-foreground-muted">
               No upcoming events at the moment. Check back soon!
             </p>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <MotionDiv
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+          >
             {events.map((event) => (
-              <EventCard key={event.id} event={event} />
+              <MotionDiv
+                key={event.id}
+                initial="hidden"
+                animate="visible"
+                variants={staggerItem}
+              >
+                <EventCard event={event} />
+              </MotionDiv>
             ))}
-          </div>
+          </MotionDiv>
         )}
       </div>
-    </section>
+    </MotionSection>
   );
 }
 
 // ─── Quran Verse Section ───────────────────────────────────────────────────
 async function QuranVerseSection() {
   const verse = await getDailyQuranVerse();
+  const isLoading = !verse;
 
   return (
-    <section className="bg-surface-muted py-20 sm:py-24 lg:py-28">
+    <MotionSection
+      className="bg-surface-muted py-20 sm:py-24 lg:py-28"
+      initial="hidden"
+      animate="visible"
+      variants={fadeInUp}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-accent mb-3 text-xs font-semibold tracking-widest uppercase">
@@ -442,10 +542,14 @@ async function QuranVerseSection() {
           </p>
         </div>
         <div className="mt-10">
-          <QuranVerseClient verse={verse} />
+          {isLoading ? (
+            <Skeleton variant="rect" className="mx-auto h-48 max-w-2xl" />
+          ) : (
+            <QuranVerseClient verse={verse} />
+          )}
         </div>
       </div>
-    </section>
+    </MotionSection>
   );
 }
 
@@ -458,7 +562,12 @@ async function TestimonialsSection() {
   const shareHref = user ? '/reviews' : '/login?next=/reviews';
 
   return (
-    <section className="bg-background py-20 sm:py-24 lg:py-28">
+    <MotionSection
+      className="bg-background py-20 sm:py-24 lg:py-28"
+      initial="hidden"
+      animate="visible"
+      variants={fadeInUp}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -488,11 +597,23 @@ async function TestimonialsSection() {
             </p>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <MotionDiv
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+          >
             {reviews.map((review) => (
-              <ReviewCard key={review.id} review={review} />
+              <MotionDiv
+                key={review.id}
+                initial="hidden"
+                animate="visible"
+                variants={staggerItem}
+              >
+                <ReviewCard key={review.id} review={review} />
+              </MotionDiv>
             ))}
-          </div>
+          </MotionDiv>
         )}
 
         <div className="mt-10 text-center">
@@ -508,7 +629,7 @@ async function TestimonialsSection() {
           )}
         </div>
       </div>
-    </section>
+    </MotionSection>
   );
 }
 
@@ -548,7 +669,12 @@ function WhyJoinSection() {
   ];
 
   return (
-    <section className="bg-surface-muted py-20 sm:py-24 lg:py-28">
+    <MotionSection
+      className="bg-surface-muted py-20 sm:py-24 lg:py-28"
+      initial="hidden"
+      animate="visible"
+      variants={fadeInUp}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-accent mb-3 text-xs font-semibold tracking-widest uppercase">
@@ -563,10 +689,17 @@ function WhyJoinSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <MotionDiv
+          className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+        >
           {reasons.map((r, i) => (
-            <div
+            <MotionDiv
               key={r.title}
+              whileHover={cardHover.hover}
+              whileTap={cardHover.rest}
               className="border-border bg-surface relative rounded-2xl border p-6 shadow-sm transition-shadow hover:shadow-md"
             >
               <span className="text-border absolute top-4 right-4 text-xs font-bold">
@@ -579,18 +712,23 @@ function WhyJoinSection() {
               <p className="text-foreground-muted text-xs leading-relaxed">
                 {r.desc}
               </p>
-            </div>
+            </MotionDiv>
           ))}
-        </div>
+        </MotionDiv>
       </div>
-    </section>
+    </MotionSection>
   );
 }
 
 // ─── Join CTA Section ──────────────────────────────────────────────────────
 function JoinCTASection() {
   return (
-    <section className="bg-background py-20 sm:py-24 lg:py-28">
+    <MotionSection
+      className="bg-background py-20 sm:py-24 lg:py-28"
+      initial="hidden"
+      animate="visible"
+      variants={fadeInUp}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="bg-primary relative overflow-hidden rounded-3xl px-8 py-16 text-center sm:px-16">
           {/* Background motif inside CTA */}
@@ -640,7 +778,7 @@ function JoinCTASection() {
           </div>
         </div>
       </div>
-    </section>
+    </MotionSection>
   );
 }
 
@@ -662,7 +800,12 @@ async function FeaturedActivitiesSection() {
   if (featured.length === 0) return null;
 
   return (
-    <section className="bg-surface-muted py-20 sm:py-24 lg:py-28">
+    <MotionSection
+      className="bg-surface-muted py-20 sm:py-24 lg:py-28"
+      initial="hidden"
+      animate="visible"
+      variants={fadeInUp}
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -685,14 +828,20 @@ async function FeaturedActivitiesSection() {
           </Link>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <MotionDiv
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+        >
           {featured.map((activity) => {
             const IconComponent = activity.icon ? iconMap[activity.icon] : Star;
 
             return (
-              <Link
+              <MotionDiv
                 key={activity.id}
-                href={`/activities/${activity.slug}`}
+                whileHover={cardHover.hover}
+                whileTap={cardHover.rest}
                 className="group border-border bg-surface hover:border-primary/30 flex flex-col rounded-2xl border p-6 shadow-sm transition-all hover:shadow-lg"
               >
                 <div className="bg-primary-muted text-primary group-hover:bg-primary group-hover:text-foreground-on-primary mb-4 flex h-12 w-12 items-center justify-center rounded-lg transition-colors">
@@ -714,12 +863,12 @@ async function FeaturedActivitiesSection() {
                   Learn more
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
-              </Link>
+              </MotionDiv>
             );
           })}
-        </div>
+        </MotionDiv>
       </div>
-    </section>
+    </MotionSection>
   );
 }
 
@@ -727,8 +876,9 @@ async function FeaturedActivitiesSection() {
 export default async function HomePage() {
   return (
     <div className="bg-background text-foreground min-h-screen">
+      <SkipLink />
       <Navbar />
-      <main>
+      <main id="main-content">
         <HeroSection />
         <AboutSection />
         <VisionGoalsSection />

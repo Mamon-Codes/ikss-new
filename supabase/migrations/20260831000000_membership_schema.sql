@@ -89,14 +89,17 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS membership_applications_updated_at ON membership_applications;
 CREATE TRIGGER membership_applications_updated_at
   BEFORE UPDATE ON membership_applications
   FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 
+DROP TRIGGER IF EXISTS membership_payments_updated_at ON membership_payments;
 CREATE TRIGGER membership_payments_updated_at
   BEFORE UPDATE ON membership_payments
   FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 
+DROP TRIGGER IF EXISTS members_updated_at ON members;
 CREATE TRIGGER members_updated_at
   BEFORE UPDATE ON members
   FOR EACH ROW EXECUTE FUNCTION set_updated_at();
@@ -109,27 +112,33 @@ ALTER TABLE membership_payments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE members ENABLE ROW LEVEL SECURITY;
 
 -- membership_settings: anyone can read active settings
+DROP POLICY IF EXISTS "membership_settings_read" ON membership_settings;
 CREATE POLICY "membership_settings_read" ON membership_settings
   FOR SELECT USING (is_active = true);
 
+DROP POLICY IF EXISTS "membership_settings_admin_all" ON membership_settings;
 CREATE POLICY "membership_settings_admin_all" ON membership_settings
   FOR ALL USING (
     EXISTS (SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'ADMIN')
   );
 
 -- membership_applications: users see their own; admins see all
+DROP POLICY IF EXISTS "applications_own_read" ON membership_applications;
 CREATE POLICY "applications_own_read" ON membership_applications
   FOR SELECT USING (user_id = auth.uid());
 
+DROP POLICY IF EXISTS "applications_own_insert" ON membership_applications;
 CREATE POLICY "applications_own_insert" ON membership_applications
   FOR INSERT WITH CHECK (user_id = auth.uid());
 
+DROP POLICY IF EXISTS "applications_admin_all" ON membership_applications;
 CREATE POLICY "applications_admin_all" ON membership_applications
   FOR ALL USING (
     EXISTS (SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'ADMIN')
   );
 
 -- membership_payments: users see their own payment via application; admins see all
+DROP POLICY IF EXISTS "payments_own_read" ON membership_payments;
 CREATE POLICY "payments_own_read" ON membership_payments
   FOR SELECT USING (
     EXISTS (
@@ -139,6 +148,7 @@ CREATE POLICY "payments_own_read" ON membership_payments
     )
   );
 
+DROP POLICY IF EXISTS "payments_own_insert" ON membership_payments;
 CREATE POLICY "payments_own_insert" ON membership_payments
   FOR INSERT WITH CHECK (
     EXISTS (
@@ -148,15 +158,18 @@ CREATE POLICY "payments_own_insert" ON membership_payments
     )
   );
 
+DROP POLICY IF EXISTS "payments_admin_all" ON membership_payments;
 CREATE POLICY "payments_admin_all" ON membership_payments
   FOR ALL USING (
     EXISTS (SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'ADMIN')
   );
 
 -- members: users see their own record; admins see all
+DROP POLICY IF EXISTS "members_own_read" ON members;
 CREATE POLICY "members_own_read" ON members
   FOR SELECT USING (user_id = auth.uid());
 
+DROP POLICY IF EXISTS "members_admin_all" ON members;
 CREATE POLICY "members_admin_all" ON members
   FOR ALL USING (
     EXISTS (SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'ADMIN')

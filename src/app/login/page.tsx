@@ -1,5 +1,6 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,6 +12,9 @@ import {
 } from '@/components/ui/card';
 
 export default function LoginPage() {
+  const searchParams = useSearchParams();
+  const isDeactivated = searchParams.get('deactivated') === '1';
+
   const handleSignInWithGoogle = async () => {
     const supabase = createClient();
     await supabase.auth.signInWithOAuth({
@@ -31,6 +35,12 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {isDeactivated && (
+            <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              Your account has been deactivated. Please contact an administrator
+              if you believe this is a mistake.
+            </div>
+          )}
           <Button
             type="button"
             onClick={handleSignInWithGoogle}

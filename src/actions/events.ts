@@ -8,6 +8,7 @@ import { revalidatePath } from 'next/cache';
 import { logAdminAction } from '@/actions/audit';
 import { ADMIN_ACTIONS } from '@/lib/constants/admin-actions';
 import type { Event, EventMaterial, EventType } from '@/types';
+import { z } from 'zod';
 
 type EventFilters = {
   event_type?: EventType | null;
@@ -277,6 +278,9 @@ export async function updateEvent(id: string, formData: FormData) {
 }
 
 export async function deleteEvent(id: string) {
+  const idParsed = z.string().uuid('Invalid event id').safeParse(id);
+  if (!idParsed.success) return { error: 'Invalid event id' };
+
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');
 
@@ -301,6 +305,11 @@ export async function deleteEvent(id: string) {
 }
 
 export async function toggleEventPublished(id: string, published: boolean) {
+  const parsed = z
+    .object({ id: z.string().uuid(), published: z.boolean() })
+    .safeParse({ id, published });
+  if (!parsed.success) return { error: 'Invalid input' };
+
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');
 
@@ -317,12 +326,23 @@ export async function toggleEventPublished(id: string, published: boolean) {
   revalidatePath('/admin/events');
   revalidatePath('/events');
   revalidatePath('/');
+
+  await logAdminAction(
+    (await getUser())?.id ?? '',
+    ADMIN_ACTIONS.TOGGLED_EVENT_PUBLISHED,
+    'events',
+    id,
+    { published }
+  );
   return { success: true };
 }
 
 // ─── Material Mutations ────────────────────────────────────
 
 export async function addEventMaterial(eventId: string, formData: FormData) {
+  const eventIdParsed = z.string().uuid('Invalid event id').safeParse(eventId);
+  if (!eventIdParsed.success) return { error: 'Invalid event id' };
+
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');
 
@@ -331,23 +351,29 @@ export async function addEventMaterial(eventId: string, formData: FormData) {
   const title = formData.get('title') as string;
   const file_url = formData.get('file_url') as string;
   const file_type = (formData.get('file_type') as string) || null;
-  const file_size = formData.get('file_size')
-    ? Number(formData.get('file_size'))
-    : null;
+  const file_size_raw = formData.get('file_size');
+  const file_size =
+    file_size_raw && !Number.isNaN(Number(file_size_raw))
+      ? Number(file_size_raw)
+      : null;
 
   if (!title || !file_url) {
     return { error: 'Title and file URL are required.' };
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.from('event_materials').insert({
-    event_id: eventId,
-    title,
-    file_url,
-    file_type,
-    file_size,
-    uploaded_by: user?.id || null,
-  });
+  const { data: created, error } = await supabase
+    .from('event_materials')
+    .insert({
+      event_id: eventId,
+      title,
+      file_url,
+      file_type,
+      file_size,
+      uploaded_by: user?.id || null,
+    })
+    .select('id')
+    .single();
 
   if (error) {
     return { error: error.message };
@@ -355,10 +381,21 @@ export async function addEventMaterial(eventId: string, formData: FormData) {
 
   revalidatePath(`/events/`);
   revalidatePath('/admin/events');
+
+  await logAdminAction(
+    user?.id ?? '',
+    ADMIN_ACTIONS.CREATED_EVENT_MATERIAL,
+    'event_materials',
+    created?.id,
+    { event_id: eventId, title }
+  );
   return { success: true };
 }
 
 export async function deleteEventMaterial(id: string) {
+  const parsed = z.string().uuid('Invalid material id').safeParse(id);
+  if (!parsed.success) return { error: 'Invalid material id' };
+
   const role = await getCurrentUserRole();
   if (role !== 'ADMIN') throw new Error('Unauthorized');
 
@@ -374,5 +411,12 @@ export async function deleteEventMaterial(id: string) {
 
   revalidatePath('/admin/events');
   revalidatePath('/events/');
+
+  await logAdminAction(
+    (await getUser())?.id ?? '',
+    ADMIN_ACTIONS.DELETED_EVENT_MATERIAL,
+    'event_materials',
+    id
+  );
   return { success: true };
 }
