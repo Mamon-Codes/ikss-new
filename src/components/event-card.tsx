@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Calendar, MapPin, Clock, ImageOff } from 'lucide-react';
 import { useState } from 'react';
 import type { Event } from '@/types';
@@ -79,7 +80,7 @@ function EventImage({ src, alt }: { src: string; alt: string }) {
   }
 
   return (
-    <img
+    <Image
       src={src}
       alt={alt}
       className="h-full w-full object-cover transition-transform group-hover:scale-105"
@@ -89,6 +90,11 @@ function EventImage({ src, alt }: { src: string; alt: string }) {
         transitionDuration: 'var(--duration-slow)',
         transitionTimingFunction: 'var(--ease-standard)',
       }}
+      width={800}
+      height={450}
+      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+      quality={85}
+      priority={false}
     />
   );
 }

@@ -22,18 +22,59 @@ const notoNaskhArabic = Noto_Naskh_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: 'IKSS — Islamic Knowledge Seekers of SUST',
+  metadataBase: new URL('https://ikssust.org'),
+  title: {
+    template: '%s | IKSS — Islamic Knowledge Seekers of SUST',
+    default: 'IKSS — Islamic Knowledge Seekers of SUST',
+  },
   description:
     'A dawah-oriented, social, and non-political platform at Shahjalal University of Science and Technology. Seeking Knowledge, Living Faith.',
   keywords: [
     'IKSS',
     'SUST',
-    'Islamic',
-    'Knowledge',
-    'University',
-    'Community',
+    'Islamic Knowledge Seekers',
+    'Shahjalal University of Science and Technology',
+    'University Community',
     'Dawah',
+    'Student Organization',
   ],
+  authors: [{ name: 'IKSS', url: 'https://ikssust.org' }],
+  creator: 'IKSS',
+  publisher: 'IKSS',
+  robots:
+    'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+  openGraph: {
+    title: {
+      template: '%s | IKSS — Islamic Knowledge Seekers of SUST',
+      default: 'IKSS — Islamic Knowledge Seekers of SUST',
+    },
+    description:
+      'A dawah-oriented, social, and non-political platform at Shahjalal University of Science and Technology. Seeking Knowledge, Living Faith.',
+    url: 'https://ikssust.org',
+    siteName: 'IKSS — Islamic Knowledge Seekers of SUST',
+    locale: 'en_US',
+    type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'IKSS — Islamic Knowledge Seekers of SUST',
+        type: 'image/png',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: {
+      template: '%s | IKSS — Islamic Knowledge Seekers of SUST',
+      default: 'IKSS — Islamic Knowledge Seekers of SUST',
+    },
+    description:
+      'A dawah-oriented, social, and non-political platform at Shahjalal University of Science and Technology. Seeking Knowledge, Living Faith.',
+    images: ['/og-image.png'],
+    creator: '@IKSSUST',
+  },
 };
 
 export default function RootLayout({
