@@ -15,12 +15,14 @@ interface ReviewCardProps {
   };
   showStatus?: boolean;
   status?: 'PENDING' | 'APPROVED' | 'REJECTED';
+  onClick?: () => void;
 }
 
 export function ReviewCard({
   review,
   showStatus = false,
   status,
+  onClick,
 }: ReviewCardProps) {
   const reviewerName = review.profile?.full_name || 'Anonymous Member';
   const avatarUrl = review.profile?.avatar_url || '';
@@ -32,8 +34,11 @@ export function ReviewCard({
     .toUpperCase();
 
   return (
-    <Card className="border-border bg-surface flex h-full flex-col shadow-sm transition-shadow hover:shadow-md">
-      <CardContent className="flex flex-1 flex-col p-6">
+    <Card
+      className="border-border bg-surface flex h-full flex-col shadow-sm transition-shadow hover:shadow-md cursor-pointer group"
+      onClick={onClick}
+    >
+      <CardContent className="flex flex-1 flex-col p-6 min-h-[320px]">
         {/* Rating stars */}
         {review.rating && (
           <div className="mb-3 flex gap-0.5">
@@ -48,13 +53,18 @@ export function ReviewCard({
           </div>
         )}
 
-        {/* Review text */}
-        <p className="text-foreground-muted flex-1 text-sm leading-relaxed">
+        {/* Review text - truncated to uniform height */}
+        <p className="text-foreground-muted line-clamp-6 text-sm leading-relaxed mb-4">
           &ldquo;{review.review_text}&rdquo;
         </p>
 
+        {/* Read more hint */}
+        <span className="text-primary text-xs font-medium mb-6 mt-auto">
+          Click to read full story →
+        </span>
+
         {/* Reviewer info */}
-        <div className="border-border mt-5 flex items-center gap-3 border-t pt-4">
+        <div className="border-border flex items-center gap-3 border-t pt-4">
           <Avatar className="h-9 w-9">
             <AvatarImage src={avatarUrl} alt={reviewerName} />
             <AvatarFallback className="bg-primary-muted text-primary text-xs font-bold">
@@ -100,13 +110,9 @@ function StatusBadge({
     },
   };
 
-  const { label, className } = config[status];
-
   return (
-    <span
-      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${className}`}
-    >
-      {label}
+    <span className={`text-xs font-medium px-2 py-1 rounded-full ${config[status].className}`}>
+      {config[status].label}
     </span>
   );
 }

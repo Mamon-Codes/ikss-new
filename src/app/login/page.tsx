@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -11,7 +12,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 
-export default function LoginPage() {
+function LoginContent() {
   const searchParams = useSearchParams();
   const isDeactivated = searchParams.get('deactivated') === '1';
 
@@ -70,5 +71,13 @@ export default function LoginPage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginContent />
+    </Suspense>
   );
 }

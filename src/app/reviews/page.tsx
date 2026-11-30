@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getApprovedReviews } from '@/actions/reviews';
-import { ReviewCard } from '@/components/reviews/review-card';
+import { ReviewsGridClient } from '@/components/reviews/reviews-grid-client';
 import { ReviewFormModal } from '@/components/reviews/review-form-modal';
 import { getUser } from '@/lib/auth';
 import { Navbar } from '@/components/common/navbar';
@@ -42,35 +42,7 @@ export default async function ReviewsPage() {
         {/* Reviews grid */}
         <section className="py-12 sm:py-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            {reviews.length === 0 ? (
-              <div className="border-border bg-surface rounded-2xl border px-8 py-16 text-center">
-                <MessageSquare className="text-border mx-auto mb-4 h-12 w-12" />
-                <h2 className="text-foreground text-lg font-semibold">
-                  No reviews yet
-                </h2>
-                <p className="text-foreground-muted mt-2 text-sm">
-                  Be the first to share your experience with IKSS.
-                </p>
-                <div className="mt-6">
-                  {user ? (
-                    <ReviewFormModal triggerLabel="Write a Review" />
-                  ) : (
-                    <Link
-                      href="/login?next=/reviews"
-                      className="bg-primary text-foreground-on-primary hover:bg-primary-hover inline-block rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors"
-                    >
-                      Sign in to Review
-                    </Link>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {reviews.map((review) => (
-                  <ReviewCard key={review.id} review={review} />
-                ))}
-              </div>
-            )}
+            <ReviewsGridClient reviews={reviews} user={user} />
           </div>
         </section>
 
@@ -99,19 +71,21 @@ export default async function ReviewsPage() {
                     Sign in with Google to submit a review about your journey
                     with IKSS.
                   </p>
-                  <Link
-                    href="/login?next=/reviews"
-                    className="bg-primary text-foreground-on-primary hover:bg-primary-hover mt-6 inline-block rounded-lg px-6 py-2.5 text-sm font-semibold transition-colors"
-                  >
-                    Sign in to Review
-                  </Link>
+                  <div className="mt-6">
+                    <Link
+                      href="/login?next=/reviews"
+                      className="bg-primary text-foreground-on-primary hover:bg-primary-hover inline-block rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors"
+                    >
+                      Sign in to Review
+                    </Link>
+                  </div>
                 </CardContent>
               </Card>
             )}
           </div>
         </section>
+        <Footer />
       </main>
-      <Footer />
     </>
   );
 }

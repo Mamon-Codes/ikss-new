@@ -12,8 +12,9 @@ import { getDailyQuranVerse } from '@/actions/quran';
 import { getPublicReviews } from '@/actions/reviews';
 import { getUser } from '@/lib/auth';
 import { EventCard } from '@/components/event-card';
-import { ReviewCard } from '@/components/reviews/review-card';
 import { ReviewFormModal } from '@/components/reviews/review-form-modal';
+import { MobileCarousel } from '@/components/common/mobile-carousel';
+import { TestimonialsCarousel } from '@/components/home/testimonials-carousel';
 import {
   BookOpen,
   Users,
@@ -494,23 +495,13 @@ async function EventsSection() {
             </p>
           </div>
         ) : (
-          <MotionDiv
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-          >
+          <MobileCarousel showArrows>
             {events.map((event) => (
-              <MotionDiv
-                key={event.id}
-                initial="hidden"
-                animate="visible"
-                variants={staggerItem}
-              >
+              <div key={event.id} className="w-full flex-shrink-0 sm:w-[280px]">
                 <EventCard event={event} />
-              </MotionDiv>
+              </div>
             ))}
-          </MotionDiv>
+          </MobileCarousel>
         )}
       </div>
     </MotionSection>
@@ -597,23 +588,7 @@ async function TestimonialsSection() {
             </p>
           </div>
         ) : (
-          <MotionDiv
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-          >
-            {reviews.map((review) => (
-              <MotionDiv
-                key={review.id}
-                initial="hidden"
-                animate="visible"
-                variants={staggerItem}
-              >
-                <ReviewCard key={review.id} review={review} />
-              </MotionDiv>
-            ))}
-          </MotionDiv>
+          <TestimonialsCarousel reviews={reviews} />
         )}
 
         <div className="mt-10 text-center">
@@ -828,23 +803,16 @@ async function FeaturedActivitiesSection() {
           </Link>
         </div>
 
-        <MotionDiv
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainer}
-        >
+        <MobileCarousel showArrows>
           {featured.map((activity) => {
             const IconComponent = activity.icon ? iconMap[activity.icon] : Star;
 
             return (
-              <MotionDiv
+              <div
                 key={activity.id}
-                whileHover={cardHover.hover}
-                whileTap={cardHover.rest}
-                className="group border-border bg-surface hover:border-primary/30 flex flex-col rounded-2xl border p-6 shadow-sm transition-all hover:shadow-lg"
+                className="border-border bg-surface flex w-full flex-shrink-0 flex-col rounded-2xl border p-6 shadow-sm sm:w-[280px]"
               >
-                <div className="bg-primary-muted text-primary group-hover:bg-primary group-hover:text-foreground-on-primary mb-4 flex h-12 w-12 items-center justify-center rounded-lg transition-colors">
+                <div className="bg-primary-muted text-primary mb-4 flex h-12 w-12 items-center justify-center rounded-lg">
                   {IconComponent ? (
                     <IconComponent className="h-6 w-6" />
                   ) : (
@@ -859,14 +827,17 @@ async function FeaturedActivitiesSection() {
                     {activity.short_description}
                   </p>
                 )}
-                <span className="text-primary mt-4 inline-flex items-center gap-1 text-sm font-medium">
+                <Link
+                  href={`/activities/${activity.slug}`}
+                  className="text-primary mt-4 inline-flex items-center gap-1 text-sm font-medium"
+                >
                   Learn more
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </MotionDiv>
+                  <ArrowRight className="h-4 w-4 transition-transform hover:translate-x-1" />
+                </Link>
+              </div>
             );
           })}
-        </MotionDiv>
+        </MobileCarousel>
       </div>
     </MotionSection>
   );
